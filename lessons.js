@@ -50,5 +50,15 @@ window.SITE_LESSONS = [
   { id: '3-10', number: '3.10', title: 'Elastic Collisions' },
   { id: '3-13', number: '3.13', title: 'Problem Solving with Momentum and Energy' },
   { id: '3-14', number: '3.14', title: 'Review' },
-  { id: '3-practice', number: '3.P', title: 'Energy and Momentum Practice Problems' }
+  { id: '3-practice', number: '3.P', title: 'Energy and Momentum Practice Problems' },
+  { id: '4-1', number: '4.1', title: 'Introduction to Fields' },
+  { id: '4-2', number: '4.2', title: "Coulomb's Law" },
+  { id: '4-4', number: '4.4', title: 'Electric Fields of Point Charges' },
+  { id: '4-5', number: '4.5', title: 'Deflection Plates' },
+  { id: '4-7', number: '4.7', title: 'Electric Potential Energy' },
+  { id: '4-8', number: '4.8', title: 'Electric Potential of Point Charges' },
+  { id: '4-9', number: '4.9', title: 'Electric Potential of Uniform Fields' },
+  { id: '4-10', number: '4.10 & 4.11', title: 'Magnetic Forces on Charges' },
+  { id: '4-12', number: '4.12', title: "Force on a Conductor and Ampère's Law" },
+  { id: '4-14', number: '4.14', title: "Earth's Magnetic Field" }
 ];
