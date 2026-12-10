@@ -28,6 +28,11 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
   Changes that only touch repo files not served on the site (this file,
   `wrangler.jsonc`, `.assetsignore`, `tools/`) don't need a new time.
 - Change only what was asked. Keep the existing design and wording.
+- Keep the look consistent: use the colour tokens, `.btn`, `.tag`, `.card` and
+  `.link-card` from `site.css` instead of new colours or one-off styles. Text is
+  sentence case (no ALL CAPS), font weights are 400/600/700/800 only, and corners
+  use `--radius-sm/md/lg`. Every colour needs a dark-mode value (see below).
+- Check new colours for contrast (4.5:1 for text) in light and dark mode.
 - Don't overwrite an existing PDF without confirming it should be replaced.
 
 ## Adding PDFs
@@ -60,12 +65,14 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
   letters, digits and hyphens. The part before the first hyphen is the unit
   number; a new unit gets its own collapsible group automatically. The order
   of the list is the Previous/Next order on the site and in the viewer.
-- Unit names (for the home-page unit cards and search) are `window.SITE_UNITS`
-  in `lessons.js`. Unit colours are the `[data-unit="N"]` rules in `index.html`
-  (units 1–5 are defined). A unit card with no lessons shows "Coming later".
+- Unit names (for the home-page unit cards, search and the lesson kicker
+  "Unit 2 · Dynamics") are `window.SITE_UNITS` in `lessons.js`. Unit colours are
+  the `[data-unit="N"]` rules in `index.html` (units 1–5, light and dark): `--unit`
+  for fills, `--unit-text` for text, `--unit-soft` for tints, `--unit-bright` for
+  the dark home panel. A unit card with no lessons shows "Coming later".
 - Lesson-specific warnings on the handwritten card are hard-coded in
   `resourceCard()` (currently for `1-2` and `1-3b`).
-- The banner text under the header is `<p class="handwritten-notice">`.
+- The notice line in the header is `<p class="handwritten-notice">`.
 
 ## Other files
 
@@ -78,9 +85,14 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
   (for "new" dots) and `viewerPosition:<file>` (reopen where they left off).
 - Phones and windows up to 920 px wide get the "Lessons" button instead of the
   side menu; the club banner shows only on the home page there.
-- Dark mode follows the device setting: the `prefers-color-scheme: dark`
-  blocks at the end of the `<style>` in `index.html` and `view/index.html`.
-  New colours need a dark version there too.
+- `site.css` is shared by `index.html`, `view/index.html` and `404.html`: colour
+  tokens, type, buttons, tags, cards. Each page's own `<style>` holds only layout.
+- Dark mode follows the device setting: the token values in the
+  `prefers-color-scheme: dark` block of `site.css`, plus the dark unit colours
+  in `index.html`. New colours need a dark version there too.
+- `404.html` is shown for any address that doesn't exist (`not_found_handling`
+  in `wrangler.jsonc`). `_headers` sets security headers on every response;
+  Cloudflare reads it and doesn't serve it.
 - Visit/download counting goes to `https://events.karolsolveskassil.ca/`, a
   separate service not in this repo.
 - `wrangler.jsonc` tells Cloudflare to publish this folder as static assets
@@ -90,7 +102,8 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
 
 ## Testing locally
 
-- `python3 -m http.server 8000` in the repo root, then open
-  `http://localhost:8000/`.
+- `npx wrangler dev` serves the site the way Cloudflare does, including the 404
+  page and `_headers` (http://localhost:8787/). `python3 -m http.server 8000`
+  also works for quick checks but ignores both.
 - `npx wrangler deploy --dry-run` checks the Cloudflare config without
   deploying (it reports "Asset too large" for any file over the limit).

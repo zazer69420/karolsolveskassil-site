@@ -5,796 +5,187 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071629">
   <meta name="description" content="Handwritten and digital solutions for Mr. Kassil's Grade 12 University Physics lessons (SPH4U).">
-  <title>karolsolveskassil.ca — SPH4U Solutions</title>
+  <title>SPH4U Solutions · karolsolveskassil.ca</title>
+  <link rel="canonical" href="https://karolsolveskassil.ca/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="karolsolveskassil.ca">
-  <meta property="og:title" content="karolsolveskassil.ca — SPH4U Solutions">
+  <meta property="og:title" content="SPH4U Solutions · karolsolveskassil.ca">
   <meta property="og:description" content="Handwritten and digital solutions for Mr. Kassil's Grade 12 University Physics lessons (SPH4U).">
   <meta property="og:url" content="https://karolsolveskassil.ca/">
   <meta property="og:image" content="https://karolsolveskassil.ca/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="karolsolveskassil.ca — SPH4U Solutions">
+  <meta property="og:image:alt" content="SPH4U Solutions · karolsolveskassil.ca">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="site.css">
   <style>
-    :root {
-      color-scheme: light;
-      --night: #071629;
-      --navy: #0c2842;
-      --ink: #102b42;
-      --muted: #63798a;
-      --paper: #f3f7fa;
-      --white: #ffffff;
-      --line: #d8e3ea;
-      --cyan: #18b7d6;
-      --blue: #1769e0;
-      --orange: #ff8a3d;
-      --yellow: #ffd166;
-      --green: #17865c;
-      --shadow: 0 22px 60px rgba(7, 22, 41, .10);
-    }
-
-    * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      background: var(--paper);
-      color: var(--ink);
-      font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    button { font: inherit; }
-    button:focus-visible, a:focus-visible, .content-panel:focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 3px;
-    }
+    /* Graph-paper background behind the page */
+    body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 .5H.5V28' fill='none' stroke='%231769e0' stroke-opacity='.07'/%3E%3C/svg%3E"); }
 
-    .site-header {
-      background: var(--night);
-      color: white;
-    }
+    /* ----- Header ----- */
+    .site-header { background: var(--night); color: var(--on-dark); }
     .header-inner {
-      position: relative;
-      z-index: 1;
       max-width: 1600px;
-      min-height: 112px;
       margin: auto;
-      padding: 26px 32px;
-      display: grid;
-      grid-template-columns: 375px minmax(0, 1fr) 375px;
-      gap: 24px;
+      padding: 22px 32px 24px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 8px;
       text-align: center;
     }
-    .site-name {
-      grid-column: 2;
-      grid-row: 1;
-      margin: 0;
-      color: #fff;
-      font-size: clamp(2rem, 5vw, 3.6rem);
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.055em;
-    }
-    .site-name .dot { color: var(--orange); }
-    .handwritten-notice {
-      grid-column: 1;
-      grid-row: 1;
-      max-width: 375px;
-      margin: 0;
-      padding-left: 18px;
-      border-left: 4.5px solid var(--orange);
-      color: #d9e6ee;
-      font-size: 1.425rem;
-      line-height: 1.4;
-      text-align: left;
-    }
-    .handwritten-notice strong {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--orange);
-      font-size: 1.275rem;
-      text-transform: uppercase;
-      letter-spacing: .06em;
-    }
-    .handwritten-notice span { display: block; }
-    .update-note {
-      grid-column: 3;
-      grid-row: 1;
-      max-width: 250px;
-      justify-self: end;
-      margin: 0;
-      color: #d9e6ee;
-      font-size: 1rem;
-      line-height: 1.4;
-      text-align: right;
-    }
-    .update-note strong { display: block; color: var(--cyan); font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
+    .site-name { margin: 0; font-size: clamp(1.6rem, 4.4vw, 3rem); }
+    .handwritten-notice { margin: 0; color: var(--orange); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .update-note { margin: 0; color: var(--on-dark-muted); font-size: .875rem; font-weight: 600; }
+    .handwritten-notice strong, .update-note strong { font-weight: inherit; }
 
-    .page-shell { max-width: 1600px; margin: auto; padding: 36px 32px 88px; }
+    /* ----- Page and club banner ----- */
+    .page-shell { max-width: 1600px; margin: auto; padding: 28px 32px 72px; }
     .club-banner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
-      margin-bottom: 28px;
-      padding: 16px 24px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--orange);
-      border-radius: 18px;
-      box-shadow: 0 12px 32px rgba(7, 22, 41, .06);
+      gap: 8px 24px;
+      margin-bottom: 24px;
+      padding: 14px 20px;
     }
-    .club-banner h2 {
-      flex: 0 0 auto;
-      margin: 0;
-      color: var(--ink);
-      font-size: clamp(1rem, 1.5vw, 1.3rem);
-      font-weight: 850;
-      line-height: 1.25;
-      letter-spacing: -.025em;
-    }
-    .classroom-code {
-      display: flex;
-      flex: 0 0 auto;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      color: var(--ink);
-    }
-    .classroom-icon { width: 32px; height: 32px; flex: 0 0 32px; }
+    .club-banner h2 { font-size: 1.125rem; }
+    .classroom-code { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: .9375rem; }
+    .classroom-icon { flex: none; width: 28px; height: 28px; }
     .classroom-code code {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 4px 10px;
-      border: 1px solid #cbe6d9;
-      border-radius: 7px;
-      background: #edf8f1;
-      color: #126443;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: .07em;
+      margin-left: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--green-soft);
+      color: var(--green-text);
+      font: 700 1rem/1.4 var(--mono);
+      letter-spacing: .06em;
       white-space: nowrap;
     }
-    @media (max-width: 650px) {
-      .club-banner { padding: 14px 16px; margin-bottom: 22px; gap: 18px; }
-      .classroom-code { flex: 1 1 100%; min-width: 0; font-size: .9rem; }
-      .classroom-code span { min-width: 0; }
-      .classroom-code code { margin: 4px 0 0; }
-      .club-banner h2 { flex: 1 1 100%; }
-    }
-
-    .course-line {
-      margin: 0 0 28px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 11px;
-      color: var(--blue);
-      font-size: .78rem;
-      font-weight: 900;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .course-line span { color: #92a5b2; }
 
     .workspace {
       display: grid;
       grid-template-columns: minmax(260px, 300px) minmax(0, 1fr);
-      gap: 26px;
+      gap: 24px;
       align-items: start;
     }
+
+    /* ----- Lesson menu ----- */
     .lesson-nav {
       position: sticky;
-      top: 20px;
-      max-height: calc(100vh - 40px);
+      top: 16px;
+      max-height: calc(100vh - 32px);
       overflow: auto;
-      padding: 18px;
-      background: rgba(255,255,255,.72);
-      border: 1px solid rgba(205, 220, 229, .85);
-      border-radius: 22px;
-      box-shadow: 0 14px 45px rgba(7, 22, 41, .06);
-      backdrop-filter: blur(14px);
+      padding: 16px;
       scrollbar-width: thin;
     }
-    .nav-heading {
-      margin: 0 5px 13px;
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: .7rem;
-      font-weight: 900;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .nav-heading span { color: #98a8b3; }
-    .tab-list { display: flex; flex-direction: column; gap: 7px; }
-    .unit-groups { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .unit-group { border-top: 1px solid var(--line); padding-top: 10px; }
-    .unit-summary {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #e6f1f7;
-      color: var(--ink);
-      font-weight: 850;
-      list-style: none;
-      cursor: pointer;
-    }
-    .unit-summary::-webkit-details-marker { display: none; }
-    .unit-summary:hover { background: #dcebf3; }
-    .unit-summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-    .unit-count { margin-left: auto; color: var(--muted); font-size: .72rem; font-weight: 700; }
-    .unit-chevron { width: 18px; height: 18px; flex: none; }
-    .unit-group[open] .unit-chevron { transform: rotate(180deg); }
-    .unit-group > .tab-list { margin-top: 9px; }
-
-    .lesson-tab {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 48px minmax(0, 1fr) auto auto;
-      gap: 12px;
-      align-items: center;
-      padding: 12px;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      background: transparent;
-      color: #51697b;
-      text-align: left;
-      cursor: pointer;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
-    }
-    .lesson-tab:hover { transform: translateX(3px); background: #edf4f8; }
-    .lesson-tab[aria-selected="true"] {
-      background: var(--white);
-      color: var(--ink);
-      border-color: #cfe0e9;
-      box-shadow: 0 10px 28px rgba(7, 22, 41, .09);
-    }
-    .tab-code {
-      display: grid;
-      place-items: center;
-      min-height: 38px;
-      padding: 4px;
-      border-radius: 10px;
-      background: #e6f1f7;
-      color: var(--blue);
-      font-size: .78rem;
-      font-weight: 900;
-    }
-    .lesson-tab[aria-selected="true"] .tab-code { background: var(--blue); color: white; }
-    .home-code { font-size: 1rem; }
-    .tab-title { min-width: 0; font-size: .91rem; font-weight: 750; line-height: 1.25; }
-    .tab-arrow { color: var(--orange); font-size: 1.05rem; opacity: 0; transform: translateX(-5px); transition: .18s ease; }
-    .lesson-tab[aria-selected="true"] .tab-arrow { opacity: 1; transform: translateX(0); }
-
-    .lesson-content { min-width: 0; }
-    .content-panel[hidden] { display: none; }
-    .content-panel {
-      min-height: 660px;
-      overflow: hidden;
-      background: rgba(255,255,255,.94);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .home-hero {
-      position: relative;
-      min-height: 660px;
-      overflow: hidden;
-      padding: clamp(30px, 4.5vw, 64px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background-color: #0a1e35;
-      color: white;
-    }
-    .home-copy { position: relative; z-index: 1; }
-    .hero-kicker, .lesson-kicker {
-      margin: 0 0 16px;
-      color: var(--cyan);
-      font-size: .75rem;
-      font-weight: 900;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-    /* The headline sits in an outlined box on two fixed lines; its size follows the panel width so both fit. */
-    .home-copy { container-type: inline-size; }
-    .home-copy h1 .hero-line { display: block; white-space: nowrap; }
-    .home-copy h1 {
-      display: inline-block;
-      max-width: 100%;
-      margin: 0;
-      padding: .42em .65em;
-      border: 1px solid rgba(24, 183, 214, .5);
-      border-radius: 14px;
-      background: rgba(24, 183, 214, .10);
-      color: #e8f4f8;
-      font-size: clamp(1.4rem, 3.9vw, 4.4rem);
-      font-size: clamp(.9rem, 8.1cqi, 4.4rem);
-      line-height: 1.12;
-      letter-spacing: -.035em;
-    }
-    .hero-punch {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 34px;
-      padding: 10px 14px;
-      border: 1px solid rgba(255,138,61,.55);
-      border-radius: 999px;
-      background: rgba(255,138,61,.12);
-      color: #ffe2ce;
-      font-weight: 800;
-    }
-    .hero-punch::before { content: "→"; color: var(--orange); }
-    .hero-features { display: flex; flex-wrap: wrap; gap: 11px; }
-    .hero-feature {
-      padding: 9px 13px;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 10px;
-      background: rgba(255,255,255,.07);
-      color: #c8d8e3;
-      font-size: .85rem;
-      font-weight: 750;
-    }
-    .textbook-note {
-      margin: 22px 0 0;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-    .contact-area { padding: 40px; }
-    .contact-card {
-      max-width: 640px;
-      padding: 28px;
-      border: 1px solid #cfe0e9;
-      border-radius: 19px;
-      background: #f3f8ff;
-    }
-    .contact-card p { margin: 0 0 20px; color: #526a7b; }
-    .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .contact-email {
-      display: inline-block;
-      max-width: 100%;
-      overflow-wrap: anywhere;
-      padding: 13px 18px;
-      border-radius: 11px;
-      background: var(--blue);
-      color: white;
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .copy-email {
-      padding: 12px 17px;
-      border: 1px solid #aac5d8;
-      border-radius: 11px;
-      background: white;
-      color: var(--ink);
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .copy-email:hover { background: #e7f1f8; }
-    .contact-card .contact-help { margin: 16px 0 0; font-size: .85rem; }
-    .formula-area { padding: 38px 40px 46px; }
-    .formula-actions { margin: 0 0 20px; display:flex; flex-wrap:wrap; gap:12px; }
-    .formula-actions .pdf-link { width: auto; max-width: 100%; }
-    .formula-sheet-link {
-      display: block;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: white;
-      cursor: zoom-in;
-    }
-    .formula-sheet-image { display: block; width: 100%; height: auto; }
-    .formula-hint { margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
-
-    .panel-heading {
-      position: relative;
-      padding: 36px 40px 30px;
-      border-bottom: 1px solid var(--line);
-      background-color: #ffffff;
-    }
-    .lesson-kicker { color: var(--blue); margin-bottom: 10px; }
-    .panel-heading h2 {
-      margin: 0;
-      max-width: 850px;
-      font-size: clamp(2.15rem, 4.5vw, 4rem);
-      line-height: 1.02;
-      letter-spacing: -.055em;
-    }
-    .panel-subtitle { margin: 14px 0 0; color: var(--muted); }
-
-    .resource-area { padding: 38px 40px 46px; }
-    .resource-intro { margin: 0 0 19px; color: #526a7b; font-size: .96rem; }
-    .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
-    .resource-card {
-      position: relative;
-      overflow: hidden;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid #d6e3ea;
-      border-radius: 19px;
-      background: #f7fafc;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .resource-card:hover { transform: translateY(-3px); border-color: #b7ceda; box-shadow: 0 16px 32px rgba(7,22,41,.08); }
-    .resource-card.digital { background: #f3f8ff; }
-    .resource-card.handwritten { background: #fff7ef; }
-    .format-tag {
-      align-self: flex-start;
-      margin-bottom: 28px;
-      padding: 6px 9px;
-      border-radius: 7px;
-      background: #dfeeff;
-      color: #155bb7;
-      font-size: .68rem;
-      font-weight: 900;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-    .handwritten .format-tag { background: #ffe6d3; color: #b74d0b; }
-    .resource-card h3 { margin: 0 0 7px; font-size: 1.35rem; line-height: 1.15; }
-    .resource-card p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
-    .resource-card .resource-warning {
-      margin: 0 0 20px;
-      padding: 10px 12px;
-      border-left: 3px solid var(--orange);
-      border-radius: 7px;
-      background: #fff0d8;
-      color: #744014;
-      font-size: .85rem;
-    }
-    .resource-card.is-available {
-      border-color: #9fd5bd;
-      background: var(--white);
-    }
-    .resource-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .resource-actions[hidden] { display: none; }
-    .resource-actions .pdf-link { flex: 1 1 0; min-width: 0; padding: 11px 14px; font-size: .88rem; }
-    .availability {
-      margin-left: auto;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #eef2f5;
-      color: #6d7f8c;
-      font-size: .68rem;
-      font-weight: 900;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .availability.available { background: #dcf3ea; color: #12704c; }
-    .pdf-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 12px;
-      background: var(--blue);
-      color: white;
-      box-shadow: 0 10px 24px rgba(23, 105, 224, .28);
-      font-size: 1.05rem;
-      font-weight: 950;
-      letter-spacing: .06em;
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
-    }
-    .pdf-link:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-      box-shadow: 0 14px 28px rgba(23, 105, 224, .34);
-    }
-    .pdf-link[hidden] { display: none; }
-    .pdf-preview-wrap[hidden] { display: none; }
-    .pdf-preview-wrap {
-      margin-top: 18px;
-      padding: 14px;
-      border: 1px solid #cbdde6;
-      border-radius: 14px;
-      background: #edf4f7;
-    }
-    .preview-label {
-      margin: 0 0 10px;
-      color: var(--ink);
-      font-size: .76rem;
-      font-weight: 950;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-    .pdf-preview {
-      display: block;
-      width: 100%;
-      height: 440px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      touch-action: pan-y;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid #b9ccd7;
-      border-radius: 9px;
-      background: #dce7ec;
-    }
-    .pdf-pages { padding: 10px; }
-    .pdf-page {
-      margin: 0 auto 12px;
-      max-width: 800px;
-      background: white;
-      box-shadow: 0 2px 9px rgba(7,22,41,.12);
-    }
-    .pdf-page canvas { display: block; width: 100%; height: auto; }
-    .preview-status { margin: 0 0 10px; color: var(--muted); font-size: .82rem; }
-    .preview-status[hidden] { display: none; }
-
-    .site-footer {
-      max-width: 1600px;
-      margin: auto;
-      padding: 22px 32px 38px;
-      color: #435a6b;
-      font-size: 1.11rem;
-      font-weight: 750;
-      text-align: center;
-    }
-    .site-footer p { margin: 0; }
-    .site-footer .privacy-note {
-      max-width: 960px;
-      margin: 8px auto 0;
-      font-weight: 500;
-      line-height: 1.5;
-    }
-
-    /* Accents: logo, header stripe, outlines and underline bars */
-    :root { --violet: #7c5cff; }
-    .site-name { display: flex; align-items: center; justify-content: center; gap: .28em; }
-    .site-logo {
-      flex: none;
-      width: .92em;
-      height: .92em;
-      border-radius: 22%;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, .28), 0 10px 24px rgba(0, 0, 0, .35);
-    }
-
-    .home-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 .5H.5V44' fill='none' stroke='white' stroke-opacity='.06'/%3E%3C/svg%3E");
-      pointer-events: none;
-    }
-
-    .lesson-tab[aria-selected="true"] {
-      border-color: rgba(23, 105, 224, .35);
-      box-shadow: inset 4px 0 0 var(--blue), 0 10px 28px rgba(7, 22, 41, .09);
-    }
-    .contact-card { border-left: 4px solid var(--blue); }
-
-
-    /* Hero graphic beside the headline */
-    .unit-label { margin: 8px 0 0; color: #b9cad6; font-size: .8rem; font-weight: 700; line-height: 1.3; text-align: center; }
-    .hero-units {
-      position: relative;
-      z-index: 1;
-      margin-top: 34px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255, 255, 255, .14);
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .unit {
-      padding: 10px 10px 9px;
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, .04);
-    }
-    .unit svg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
-
-    /* Graph-paper background behind the page */
-    body {
-      background-color: var(--paper);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 .5H.5V28' fill='none' stroke='%231769e0' stroke-opacity='.07'/%3E%3C/svg%3E");
-    }
-
-    /* Course line as a pill */
-    .course-line {
-      width: fit-content;
-      margin-left: auto;
-      margin-right: auto;
-      padding: 7px 16px;
-      border: 1px solid #bcd6f5;
-      border-radius: 999px;
-      background: #e9f2fe;
-    }
-
-    /* Coloured icon tiles for Home, Contact and Formula Sheet */
-    #tab-home .tab-code { background: #ffe9d9; color: #c4520f; }
-    #tab-contact .tab-code { background: #ece7ff; color: #5b3fd6; }
-    #tab-formula-sheet .tab-code { background: #dcf3ea; color: #12704c; }
-    #tab-home[aria-selected="true"] .tab-code { background: var(--orange); color: #fff; }
-    #tab-contact[aria-selected="true"] .tab-code { background: var(--violet); color: #fff; }
-    #tab-formula-sheet[aria-selected="true"] .tab-code { background: var(--green); color: #fff; }
-
-
-    /* Icons on the solution cards */
-    .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .card-top .format-tag { margin-bottom: 0; }
-    .card-icon {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-    }
-    .card-icon svg { width: 24px; height: 24px; }
-    .handwritten .card-icon { background: #ffe6d3; color: #d85e17; }
-    .digital .card-icon { background: #dfeeff; color: var(--blue); }
-
-    /* Envelope icon on the contact card */
-    .contact-icon {
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      margin-bottom: 16px;
-      border-radius: 14px;
-      background: var(--violet);
-      color: #fff;
-    }
-    .contact-icon svg { width: 24px; height: 24px; }
-    .contact-card { border-left-color: var(--violet); }
-
-    .pdf-link { border: 2px solid var(--blue); }
-    .pdf-link.download-link { background: var(--white); color: var(--blue); box-shadow: none; }
-    .pdf-link.download-link:hover { background: #eef4fd; box-shadow: 0 10px 22px rgba(23, 105, 224, .16); }
-
-    @media (max-width: 1440px) {
-      .header-inner { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; }
-      .site-name { order: -1; }
-      .handwritten-notice { align-self: center; max-width: none; padding-left: 0; border-left: 0; text-align: center; }
-      .update-note { position: static; transform: none; max-width: none; text-align: center; }
-      .update-note strong { display: block; }
-    }
-    @media (max-width: 920px) {
-      .page-shell { padding: 28px 20px 64px; }
-      .course-line { margin-bottom: 18px; }
-      .workspace { display: block; }
-      .lesson-nav { position: static; max-height: none; margin-bottom: 18px; padding: 10px; overflow: visible; }
-      .nav-heading { display: none; }
-      .nav-body { display: none; padding-top: 12px; }
-      .lesson-nav.is-open .nav-body { display: block; }
-      .lesson-tab:hover { transform: none; }
-      .content-panel { min-height: 570px; }
-      #panel-home { min-height: 0; }
-      body:not([data-panel="home"]) .club-banner { display: none; }
-    }
-    @media (max-width: 650px) {
-      .header-inner { padding: 20px 16px; }
-      .site-name { font-size: clamp(1.8rem, 9vw, 2.8rem); }
-      .page-shell { padding: 23px 14px 46px; }
-      .course-line { font-size: .68rem; gap: 7px; text-align: center; }
-      .home-hero { min-height: 0; padding: 28px 20px 24px; }
-      .home-copy h1 { padding: .5em .7em; border-radius: 12px; }
-    }
-    @media (max-width: 350px) {
-      .home-hero { padding-left: 16px; padding-right: 16px; }
-      .home-copy h1 { padding: .5em .55em; letter-spacing: -.04em; }
-      .hero-punch { border-radius: 14px; align-items: flex-start; }
-      .panel-heading { padding: 29px 24px 25px; }
-      .resource-area { padding: 25px 22px 34px; }
-      .contact-area { padding: 25px 22px 34px; }
-      .formula-area { padding: 25px 22px 34px; }
-      .resource-grid { grid-template-columns: 1fr; }
-      .pdf-preview { height: 380px; }
-      .content-panel { min-height: 520px; border-radius: 19px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .lesson-tab, .tab-arrow, .resource-card, .pdf-link { transition: none; }
-    }
-    @media (max-width: 1280px) {
-    }
-    @media (max-width: 1100px) {
-      .hero-units { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 650px) {
-      .hero-units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .unit:last-child { grid-column: 1 / -1; }
-      .unit:last-child svg { max-width: 50%; margin: 0 auto; }
-      .site-name { font-size: clamp(1.4rem, 7.4vw, 2.6rem); }
-    }
-
-    /* Lessons button (narrow screens only), search box, H/D badges and "new" dots */
-    .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-    .nav-toggle {
-      display: none;
-      width: 100%;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border: 1px solid #cfe0e9;
-      border-radius: 14px;
-      background: var(--white);
-      color: var(--ink);
-      text-align: left;
-      cursor: pointer;
-    }
-    .nav-toggle-icon {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--blue);
-      color: #fff;
-    }
-    .nav-toggle-icon svg { width: 20px; height: 20px; }
-    .nav-toggle-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-    .nav-toggle-label { color: var(--muted); font-size: .68rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-    .nav-toggle-current { overflow: hidden; font-weight: 800; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-    .lesson-nav.is-open .nav-toggle .unit-chevron { transform: rotate(180deg); }
+    .nav-heading { display: flex; justify-content: space-between; margin: 0 4px 12px; font-size: .875rem; font-weight: 700; }
+    .nav-heading span { color: var(--muted); font-weight: 600; }
     .nav-search { position: relative; margin: 0 0 12px; }
     .nav-search svg {
       position: absolute;
       top: 50%;
       left: 12px;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       transform: translateY(-50%);
       color: var(--muted);
       pointer-events: none;
     }
     .nav-search input {
       width: 100%;
-      height: 42px;
-      padding: 0 12px 0 37px;
-      border: 1px solid #cbdbe5;
-      border-radius: 12px;
-      background: var(--white);
+      min-height: 44px;
+      padding: 0 12px 0 38px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
       color: var(--ink);
-      font: inherit;
-      font-size: .92rem;
+      font-size: .9375rem;
     }
-    .nav-search input::placeholder { color: #8a9ca9; }
-    .nav-search input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-    .search-empty { margin: 0 6px 12px; color: var(--muted); font-size: .88rem; }
-    .search-empty[hidden], .lesson-tab[hidden], .unit-group[hidden], .new-dot[hidden] { display: none; }
-    .tab-keys { display: inline-flex; gap: 3px; }
+    .nav-search input::placeholder { color: var(--muted); opacity: 1; }
+    .search-empty { margin: 0 4px 12px; color: var(--muted); font-size: .875rem; }
+    .tab-list { display: flex; flex-direction: column; gap: 4px; }
+    .unit-groups { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .unit-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--unit-soft);
+      box-shadow: inset 4px 0 0 var(--unit);
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+    .unit-summary::-webkit-details-marker { display: none; }
+    .unit-summary:hover { filter: brightness(.97); }
+    .unit-summary > span:first-child { color: var(--unit-text); white-space: nowrap; }
+    .unit-count { margin-left: auto; color: var(--muted); font-size: .75rem; font-weight: 600; }
+    .unit-chevron { flex: none; width: 18px; height: 18px; transition: transform .15s ease; }
+    .unit-group[open] .unit-chevron, .lesson-nav.is-open .nav-toggle .unit-chevron { transform: rotate(180deg); }
+    .unit-group > .tab-list { margin-top: 6px; }
+    .unit-group.flash .unit-summary { outline: 3px solid var(--unit); outline-offset: 2px; }
+
+    .lesson-tab {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 52px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color .15s ease;
+    }
+    .lesson-tab:hover { background: var(--surface-2); color: var(--ink); }
+    .lesson-tab[aria-selected="true"] {
+      border-color: var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 4px 0 0 var(--unit, var(--blue));
+    }
+    .tab-code {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--unit-soft, var(--surface-2));
+      color: var(--unit-text, var(--muted));
+      font-size: .8125rem;
+      font-weight: 800;
+    }
+    .tab-code svg { width: 20px; height: 20px; }
+    .lesson-tab:not([data-unit]):hover .tab-code { background: var(--surface); }
+    .lesson-tab[aria-selected="true"] .tab-code { background: var(--unit, var(--blue)); color: var(--on-unit, #fff); }
+    .tab-title { min-width: 0; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+    .lesson-tab[aria-selected="true"] .tab-title { font-weight: 700; }
+    .tab-keys { display: inline-flex; gap: 4px; }
     .tab-keys:empty { display: none; }
     .key-chip {
       display: grid;
       place-items: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 5px;
-      font-size: .6rem;
-      font-weight: 900;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      font-size: .6875rem;
+      font-weight: 800;
       line-height: 1;
     }
-    .key-chip.on { background: #dcf3ea; color: #12704c; }
-    .key-chip.off { border: 1px dashed #c3d2dc; color: #a3b4c0; }
-    .tab-code { position: relative; }
+    .key-chip.on { background: var(--green-soft); color: var(--green-text); }
+    .key-chip.off { border: 1px dashed var(--line-strong); color: var(--muted); }
     .lesson-tab.is-new .tab-code::after {
       content: "";
       position: absolute;
@@ -804,208 +195,317 @@
       height: 10px;
       border-radius: 50%;
       background: var(--orange);
-      box-shadow: 0 0 0 2px var(--white);
+      box-shadow: 0 0 0 2px var(--surface);
     }
     .new-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-    .unit-group.flash .unit-summary { outline: 3px solid var(--unit, var(--orange)); outline-offset: 2px; }
 
-    /* Unit colours: menu header, lesson number tiles and lesson heading */
-    [data-unit="1"] { --unit: #1769e0; --unit-soft: #e6f1f7; --unit-bright: #4f9bff; }
-    [data-unit="2"] { --unit: #5b3fd6; --unit-soft: #ece7ff; --unit-bright: #a48bff; }
-    [data-unit="3"] { --unit: #12704c; --unit-soft: #dcf3ea; --unit-bright: #3ccf91; }
-    [data-unit="4"] { --unit: #b54a0c; --unit-soft: #ffe9d9; --unit-bright: #ff8a3d; }
-    [data-unit="5"] { --unit: #0b7891; --unit-soft: #d9f3f8; --unit-bright: #18b7d6; }
-    .unit-group[data-unit] .unit-summary { background: var(--unit-soft); box-shadow: inset 4px 0 0 var(--unit); }
-    .unit-group[data-unit] .unit-summary:hover { filter: brightness(.97); }
-    .unit-group[data-unit] .unit-summary > span:first-child { color: var(--unit); white-space: nowrap; }
-    .lesson-tab[data-unit] .tab-code { background: var(--unit-soft); color: var(--unit); }
-    .lesson-tab[data-unit][aria-selected="true"] .tab-code { background: var(--unit); color: #fff; }
-    .lesson-tab[data-unit][aria-selected="true"] { box-shadow: inset 4px 0 0 var(--unit), 0 10px 28px rgba(7, 22, 41, .09); }
-    .content-panel[data-unit] .panel-heading { border-top: 6px solid var(--unit); }
-    .content-panel[data-unit] .lesson-kicker { color: var(--unit); }
+    /* Lessons button (narrow screens only) */
+    .nav-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+    }
+    .nav-toggle-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--blue);
+      color: #fff;
+    }
+    .nav-toggle-icon svg { width: 20px; height: 20px; }
+    .nav-toggle-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+    .nav-toggle-label { color: var(--muted); font-size: .8125rem; font-weight: 600; }
+    .nav-toggle-current { overflow: hidden; font-weight: 700; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Unit cards on the home page */
-    .unit {
+    /* ----- Panels ----- */
+    .lesson-content { min-width: 0; }
+    .content-panel { min-height: 640px; overflow: hidden; }
+    .panel-heading { padding: 32px 40px 28px; border-bottom: 1px solid var(--line); }
+    .content-panel[data-unit] .panel-heading { border-top: 4px solid var(--unit); }
+    .lesson-kicker { margin: 0 0 8px; color: var(--unit-text, var(--blue-text)); font-size: .9375rem; font-weight: 700; }
+    .panel-heading h1 { max-width: 900px; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -.035em; }
+    .panel-subtitle { max-width: 62ch; margin: 12px 0 0; color: var(--muted); }
+
+    /* ----- Home panel ----- */
+    #panel-home { border-color: var(--hero); background: var(--hero); }
+    .home-hero {
+      position: relative;
+      min-height: 640px;
+      padding: clamp(28px, 4.5vw, 56px);
       display: flex;
       flex-direction: column;
-      color: inherit;
-      font: inherit;
-      text-align: center;
-      cursor: pointer;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      justify-content: center;
+      background: var(--hero);
+      color: var(--on-dark);
     }
-    .unit:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--unit-bright); background: rgba(255, 255, 255, .08); }
-    .unit:disabled { cursor: default; }
-    .unit:disabled svg { opacity: .55; }
-    .unit [hidden] { display: none; }
-    .unit-label { display: block; margin-top: 8px; color: #e8f4f8; font-size: .85rem; font-weight: 800; }
-    .unit-meta { display: block; margin-top: 2px; color: #b9cad6; font-size: .74rem; font-weight: 650; }
-    .unit-progress {
-      display: block;
-      height: 6px;
-      margin: 9px 6px 0;
-      overflow: hidden;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, .14);
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M44 .5H.5V44' fill='none' stroke='white' stroke-opacity='.06'/%3E%3C/svg%3E");
+      pointer-events: none;
     }
-    .unit-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--unit-bright); transition: width .4s ease; }
-    .unit-keys { display: block; margin-top: 5px; color: #b9cad6; font-size: .72rem; }
+    /* The headline sits in an outlined box on two fixed lines; its size follows the panel width so both fit. */
+    .home-copy { position: relative; z-index: 1; container-type: inline-size; }
+    .home-copy h1 {
+      display: inline-block;
+      max-width: 100%;
+      padding: .42em .65em;
+      border: 1px solid rgba(24, 183, 214, .5);
+      border-radius: var(--radius-md);
+      background: rgba(24, 183, 214, .10);
+      color: var(--on-dark);
+      font-size: clamp(1.4rem, 3.7vw, 4.2rem);
+      font-size: clamp(.9rem, 7.6cqi, 4.2rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+    .home-copy h1 .hero-line { display: block; white-space: nowrap; }
 
-    /* What's new on the home page */
-    .whats-new { position: relative; z-index: 1; margin-top: 30px; }
-    .whats-new[hidden] { display: none; }
-    .whats-new h2 {
-      margin: 0 0 10px;
-      color: var(--cyan);
-      font-size: .75rem;
-      font-weight: 900;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
+    .whats-new { position: relative; z-index: 1; margin-top: 28px; }
+    .whats-new h2 { margin: 0 0 10px; color: var(--cyan); font-size: .9375rem; font-weight: 700; letter-spacing: 0; }
     .whats-new ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
     .whats-new a {
       display: inline-block;
       padding: 4px 0 4px 14px;
-      border-left: 2px solid rgba(255, 255, 255, .22);
-      color: #e8f4f8;
-      font-weight: 650;
+      border-left: 2px solid var(--line-dark);
+      color: var(--on-dark);
+      font-weight: 600;
       line-height: 1.35;
       text-decoration: none;
     }
     .whats-new a:hover { border-left-color: var(--cyan); text-decoration: underline; }
 
-    /* Previous and Next lesson buttons */
+    /* Unit cards: open that unit in the lesson menu */
+    .hero-units {
+      position: relative;
+      z-index: 1;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .unit {
+      display: flex;
+      flex-direction: column;
+      padding: 12px 10px;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, .04);
+      color: inherit;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .unit:hover:not(:disabled) { border-color: var(--unit-bright); background: rgba(255, 255, 255, .08); }
+    .unit:disabled { cursor: default; }
+    .unit:disabled svg { opacity: .55; }
+    .unit svg { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+    .unit-label { display: block; margin-top: 8px; color: var(--on-dark); font-size: .875rem; font-weight: 700; }
+    .unit-meta { display: block; margin-top: 2px; color: var(--on-dark-muted); font-size: .75rem; font-weight: 600; }
+    .unit-progress {
+      display: block;
+      height: 6px;
+      margin: 10px 6px 0;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .14);
+    }
+    .unit-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--unit-bright); transition: width .4s ease; }
+    .unit-keys { display: block; margin-top: 6px; color: var(--on-dark-muted); font-size: .75rem; }
+
+    /* ----- Lesson panels: solution cards, previews, Previous/Next ----- */
+    .resource-area { padding: 32px 40px 40px; }
+    .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .resource-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+    .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .card-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); }
+    .card-icon svg { width: 22px; height: 22px; }
+    .handwritten .card-icon { background: var(--orange-soft); color: var(--orange-text); }
+    .digital .card-icon { background: var(--blue-soft); color: var(--blue-text); }
+    .availability { margin-left: auto; }
+    .resource-card h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .resource-card p { margin: 0 0 16px; color: var(--muted); font-size: .9375rem; }
+    .resource-card .resource-warning {
+      padding: 10px 12px;
+      border-left: 4px solid var(--orange);
+      border-radius: var(--radius-sm);
+      background: var(--orange-soft);
+      color: var(--ink);
+      font-size: .875rem;
+    }
+    .resource-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .resource-actions .btn { flex: 1 1 140px; }
+    .pdf-preview-wrap { margin-top: 16px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-2); }
+    .preview-label, .preview-status { margin: 0 0 8px; color: var(--muted); font-size: .875rem; font-weight: 600; }
+    .pdf-preview {
+      display: block;
+      width: 100%;
+      height: 440px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+    }
+    .pdf-pages { padding: 10px; }
+    .pdf-page { max-width: 800px; margin: 0 auto 12px; background: #fff; box-shadow: var(--shadow-sm); }
+    .pdf-page canvas { display: block; width: 100%; height: auto; }
+    .textbook-note { margin: 20px 0 0; color: var(--muted); font-size: .875rem; }
     .lesson-pager {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 28px;
-      padding-top: 22px;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
       border-top: 1px solid var(--line);
     }
-    .pager-link {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      padding: 14px 16px;
-      border: 1px solid #cfe0e9;
-      border-radius: 14px;
-      background: var(--white);
+
+    /* ----- Contact and formula sheet ----- */
+    .contact-area, .formula-area { padding: 32px 40px 40px; }
+    .contact-card { max-width: 640px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-2); }
+    .contact-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      background: var(--blue-soft);
+      color: var(--blue-text);
+    }
+    .contact-icon svg { width: 22px; height: 22px; }
+    .contact-card p { margin: 0 0 12px; color: var(--muted); }
+    .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      max-width: 100%;
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
       color: var(--ink);
-      text-align: left;
-      cursor: pointer;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      user-select: all;
     }
-    .pager-link.next { text-align: right; }
-    .pager-link:hover { border-color: var(--blue); background: #f3f8ff; }
-    .pager-dir { color: var(--muted); font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-    .pager-name { font-weight: 800; line-height: 1.25; }
+    .contact-card .contact-help { margin: 12px 0 0; font-size: .875rem; }
+    .formula-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+    .formula-sheet-link { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; cursor: zoom-in; }
+    .formula-sheet-image { display: block; width: 100%; height: auto; }
+    .formula-hint { margin: 12px 0 0; color: var(--muted); font-size: .875rem; }
 
-    @media (max-width: 920px) {
-      .nav-toggle { display: flex; }
-    }
-    .card-top .format-tag { align-self: center; }
+    /* ----- Footer ----- */
+    .site-footer { max-width: 1600px; margin: auto; padding: 0 32px 40px; color: var(--muted); font-size: .9375rem; text-align: center; }
+    .site-footer p { margin: 0; }
+    .site-footer p:first-child { color: var(--ink); font-weight: 700; }
+    .site-footer .privacy-note { max-width: 70ch; margin: 6px auto 0; line-height: 1.5; }
 
-    /* Phones: compact header and slim club banner so the page starts on the first screen */
-    @media (max-width: 650px) {
-      .whats-new li:nth-child(n+4) { display: none; }
-      .resource-card { padding: 18px; }
-      .card-top { gap: 8px; margin-bottom: 14px; }
-      .availability { padding: 3px 7px; font-size: .62rem; letter-spacing: .06em; }
-      .card-icon { width: 38px; height: 38px; border-radius: 10px; }
-      .format-tag { white-space: nowrap; }
-      .resource-actions .pdf-link { padding: 10px; font-size: .8rem; letter-spacing: .04em; white-space: nowrap; }
-      .header-inner { min-height: 0; padding: 12px 16px 14px; gap: 5px; }
-      .site-name { font-size: 1.55rem; }
-      .handwritten-notice strong { margin: 0; font-size: .72rem; letter-spacing: .05em; line-height: 1.35; }
-      .update-note strong { font-size: .66rem; }
-      .page-shell { padding-top: 14px; }
-      .club-banner { gap: 4px 12px; margin-bottom: 12px; padding: 10px 14px; border-top-width: 3px; border-radius: 14px; }
-      .club-banner h2 { font-size: .92rem; }
-      .classroom-code { gap: 8px; font-size: .82rem; }
-      .classroom-icon { width: 22px; height: 22px; flex-basis: 22px; }
-      .classroom-code code { margin: 0 0 0 4px; padding: 2px 8px; font-size: .9rem; }
-      .course-line { margin-bottom: 12px; padding: 5px 12px; font-size: .62rem; }
-      .lesson-nav { margin-bottom: 14px; }
-      .whats-new { margin-top: 20px; }
-      .whats-new a { font-size: .92rem; }
-      .hero-units { margin-top: 22px; padding-top: 20px; }
-      .lesson-pager { gap: 10px; }
-      .pager-link { padding: 12px; }
-      .pager-name { font-size: .88rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .unit, .unit-progress span { transition: none; }
-    }
-
-    /* Dark mode follows the device setting. PDF pages and the formula sheet stay white like paper. */
+    /* ----- Unit colours: menu header, lesson tiles, lesson heading, unit cards ----- */
+    [data-unit="1"] { --unit: #1769e0; --unit-text: #1259c3; --unit-soft: #e6f0fd; --unit-bright: #4f9bff; }
+    [data-unit="2"] { --unit: #5b3fd6; --unit-text: #5b3fd6; --unit-soft: #ece7ff; --unit-bright: #a48bff; }
+    [data-unit="3"] { --unit: #12704c; --unit-text: #12704c; --unit-soft: #dcf3ea; --unit-bright: #3ccf91; }
+    [data-unit="4"] { --unit: #b54a0c; --unit-text: #9a3f06; --unit-soft: #ffeadb; --unit-bright: #ff8a3d; }
+    [data-unit="5"] { --unit: #0b7891; --unit-text: #08667b; --unit-soft: #d9f3f8; --unit-bright: #18b7d6; }
     @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --ink: #e2ecf3;
-        --muted: #9db1c0;
-        --paper: #0b1625;
-        --white: #12263b;
-        --line: #25405a;
-        --shadow: 0 22px 60px rgba(0, 0, 0, .35);
-      }
-      body {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 .5H.5V28' fill='none' stroke='white' stroke-opacity='.035'/%3E%3C/svg%3E");
-      }
-      [data-unit="1"] { --unit: #6aa6ff; --unit-soft: #15304f; }
-      [data-unit="2"] { --unit: #b3a1ff; --unit-soft: #262150; }
-      [data-unit="3"] { --unit: #6fd8a7; --unit-soft: #123628; }
-      [data-unit="4"] { --unit: #ffad73; --unit-soft: #3a2412; }
-      [data-unit="5"] { --unit: #5fd3ea; --unit-soft: #0f3340; }
-      .lesson-tab[data-unit][aria-selected="true"] .tab-code { color: #0b1625; }
-      .club-banner { box-shadow: none; }
-      .classroom-code code { border-color: #24573f; background: #123426; color: #7fe0b0; }
-      .course-line { border-color: #2a4a78; background: #13294a; color: #8fbaff; }
-      .lesson-nav { border-color: var(--line); background: rgba(18, 38, 59, .82); box-shadow: none; }
-      .lesson-tab { color: #a9bccb; }
-      .lesson-tab:hover { background: #17304a; }
-      .lesson-tab[aria-selected="true"] { border-color: #2c4a66; background: #1a3550; }
-      .lesson-tab.is-new .tab-code::after { box-shadow: 0 0 0 2px #12263b; }
-      #tab-home .tab-code { background: #3a2412; color: #ffb27a; }
-      #tab-contact .tab-code { background: #2a2350; color: #b9a6ff; }
-      #tab-formula-sheet .tab-code { background: #12342a; color: #7fe0b0; }
-      .nav-toggle, .nav-search input, .pager-link { border-color: #2c4a66; }
-      .key-chip.on { background: #12342a; color: #7fe0b0; }
-      .key-chip.off { border-color: #35506a; color: #6f8799; }
-      .content-panel { background: #11233a; }
-      .panel-heading { background-color: #11233a; }
-      .resource-intro, .contact-card p { color: #a9bccb; }
-      .resource-card { border-color: #2a4560; background: #142b43; }
-      .resource-card.digital { background: #13294a; }
-      .resource-card.handwritten { background: #2a2117; }
-      .resource-card:hover { border-color: #3a5a78; box-shadow: 0 16px 32px rgba(0, 0, 0, .3); }
-      .resource-card.is-available { border-color: #2e7a58; background: #12263b; }
-      .format-tag, .digital .card-icon { background: #17325a; color: #8fbaff; }
-      .handwritten .format-tag, .handwritten .card-icon { background: #3a2412; color: #ffb27a; }
-      .resource-card .resource-warning { background: #3a2a12; color: #ffd9a8; }
-      .availability { background: #1d3349; color: #9db1c0; }
-      .availability.available { background: #12342a; color: #7fe0b0; }
-      .pdf-link.download-link { color: #8fbaff; }
-      .pdf-link.download-link:hover { background: #17304a; }
-      .pdf-preview-wrap { border-color: var(--line); background: #0f2034; }
-      .pdf-preview { border-color: var(--line); background: #0b1828; }
-      .contact-card { border-color: var(--line); border-left-color: var(--violet); background: #142b43; }
-      .copy-email { border-color: #3a5a78; }
-      .copy-email:hover, .pager-link:hover { background: #1a3550; }
-      .site-footer { color: #9db1c0; }
+      body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M28 .5H.5V28' fill='none' stroke='white' stroke-opacity='.035'/%3E%3C/svg%3E"); }
+      #panel-home { border-color: var(--line); }
+      [data-unit] { --on-unit: #0b1625; }
+      [data-unit="1"] { --unit: #6aa6ff; --unit-text: #8fbaff; --unit-soft: #15304f; }
+      [data-unit="2"] { --unit: #b3a1ff; --unit-text: #c4b6ff; --unit-soft: #262150; }
+      [data-unit="3"] { --unit: #6fd8a7; --unit-text: #7fe0b0; --unit-soft: #123628; }
+      [data-unit="4"] { --unit: #ffad73; --unit-text: #ffb27a; --unit-soft: #3a2412; }
+      [data-unit="5"] { --unit: #5fd3ea; --unit-text: #7fdcef; --unit-soft: #0f3340; }
+    }
+
+    /* ----- Narrower screens ----- */
+    @media (max-width: 1100px) {
+      .hero-units { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    /* Phones and narrow windows: one "Lessons" button opens the full list; the club banner shows on the home page only. */
+    @media (max-width: 920px) {
+      .page-shell { padding: 20px 20px 56px; }
+      .workspace { display: block; }
+      .lesson-nav { position: static; max-height: none; margin-bottom: 16px; padding: 8px; overflow: visible; }
+      .nav-heading { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-body { display: none; padding: 12px 4px 4px; }
+      .lesson-nav.is-open .nav-body { display: block; }
+      .content-panel, .home-hero { min-height: 0; }
+      body:not([data-panel="home"]) .club-banner { display: none; }
+    }
+    /* Phones */
+    @media (max-width: 650px) {
+      .header-inner { padding: 12px 16px 14px; gap: 4px; }
+      .site-name { font-size: 1.55rem; }
+      .handwritten-notice { font-size: .8125rem; }
+      .update-note { font-size: .75rem; }
+      .page-shell { padding: 12px 12px 48px; }
+      .club-banner { gap: 4px 12px; margin-bottom: 12px; padding: 10px 14px; }
+      .club-banner h2 { font-size: .9375rem; }
+      .classroom-code { gap: 8px; font-size: .875rem; }
+      .classroom-icon { width: 22px; height: 22px; }
+      .classroom-code code { font-size: .9375rem; }
+      .lesson-nav { margin-bottom: 12px; }
+      .panel-heading { padding: 24px 20px 20px; }
+      .resource-area, .contact-area, .formula-area { padding: 20px 16px 28px; }
+      .resource-grid { grid-template-columns: 1fr; }
+      .resource-card { padding: 16px; }
+      .pdf-preview { height: 380px; }
+      .home-hero { padding: 24px 18px 22px; }
+      .home-copy h1 { padding: .5em .7em; }
+      .whats-new { margin-top: 20px; }
+      .whats-new a { font-size: .9375rem; }
+      .whats-new li:nth-child(n+4) { display: none; }
+      .hero-units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; padding-top: 20px; }
+      .unit:last-child { grid-column: 1 / -1; }
+      .unit:last-child svg { max-width: 50%; margin: 0 auto; }
+      .lesson-pager { gap: 10px; }
+      .lesson-pager .link-card { padding: 12px; }
+      .lesson-pager .link-card-title { font-size: .875rem; }
+    }
+    /* Very narrow phones: keep the headline on two lines */
+    @media (max-width: 350px) {
+      .home-hero { padding-left: 16px; padding-right: 16px; }
+      .home-copy h1 { padding: .5em .55em; letter-spacing: -.04em; }
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
+      <p class="site-name brand"><img src="favicon.svg" alt="" width="64" height="64"><span>karolsolveskassil<span class="dot">.</span>ca</span></p>
       <p class="handwritten-notice"><strong>New · Unit 4: Fields added / Answer keys are being worked on and posted</strong></p>
-      <p class="site-name"><img class="site-logo" src="favicon.svg" alt="" width="64" height="64"><span>karolsolveskassil<span class="dot">.</span>ca</span></p>
-      <p class="update-note"><strong>Last updated · Dec 2, 2026 at 9:24 PM EST</strong></p>
+      <p class="update-note"><strong>Last updated · Dec 10, 2026 at 10:54 AM EST</strong></p>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="club-banner" aria-labelledby="club-title">
+    <section class="club-banner card" aria-labelledby="club-title">
       <h2 id="club-title">Join The SLSS Engineering Club</h2>
       <p class="classroom-code">
         <svg class="classroom-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
@@ -1023,10 +523,8 @@
       </p>
     </section>
 
-    <p class="course-line">Grade 12 University Physics <span aria-hidden="true">•</span> SPH4U</p>
-
     <div class="workspace">
-      <nav class="lesson-nav" id="lesson-nav" aria-label="Course navigation">
+      <nav class="lesson-nav card" id="lesson-nav" aria-label="Course navigation">
         <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="nav-body">
           <span class="nav-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
           <span class="nav-toggle-text">
@@ -1037,7 +535,7 @@
           <svg class="unit-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div class="nav-body" id="nav-body">
-        <p class="nav-heading">Course map <span>41 lessons</span></p>
+        <p class="nav-heading">Course map <span></span></p>
         <div class="nav-search" role="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
           <label class="visually-hidden" for="lesson-search">Search lessons</label>
@@ -1046,19 +544,16 @@
         <p class="search-empty" id="search-empty" role="status" hidden></p>
         <div class="tab-list" id="tab-list" role="tablist" aria-label="Site pages" aria-orientation="vertical">
           <button class="lesson-tab" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" tabindex="0" data-panel="home">
-            <span class="tab-code home-code" aria-hidden="true">⌂</span>
+            <span class="tab-code" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
             <span class="tab-title">Home</span>
-            <span class="tab-arrow" aria-hidden="true">→</span>
           </button>
           <button class="lesson-tab" type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1" data-panel="contact">
-            <span class="tab-code home-code" aria-hidden="true">@</span>
+            <span class="tab-code" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
             <span class="tab-title">Contact</span>
-            <span class="tab-arrow" aria-hidden="true">→</span>
           </button>
           <button class="lesson-tab" type="button" role="tab" id="tab-formula-sheet" aria-controls="panel-formula-sheet" aria-selected="false" tabindex="-1" data-panel="formula-sheet">
-            <span class="tab-code home-code" aria-hidden="true">ƒ</span>
+            <span class="tab-code" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"/></svg></span>
             <span class="tab-title">Formula Sheet</span>
-            <span class="tab-arrow" aria-hidden="true">→</span>
           </button>
         </div>
         <div class="unit-groups" id="unit-groups"></div>
@@ -1066,10 +561,10 @@
       </nav>
 
       <div class="lesson-content" id="lesson-content">
-        <section class="content-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+        <section class="content-panel card" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
           <div class="home-hero">
             <div class="home-copy">
-              <h1><span class="hero-line">Solutions for every one</span> <span class="hero-line">of Mr. Kassil's lessons.</span></h1>
+              <h1><span class="hero-line">Solutions for Mr. Kassil's</span> <span class="hero-line">SPH4U lessons.</span></h1>
             </div>
             <section class="whats-new" id="whats-new" aria-labelledby="whats-new-title" hidden>
               <h2 id="whats-new-title">What's new</h2>
@@ -1184,10 +679,10 @@
            </div>
           </div>
         </section>
-        <section class="content-panel" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" hidden>
+        <section class="content-panel card" id="panel-contact" role="tabpanel" aria-labelledby="tab-contact" tabindex="0" hidden>
           <div class="panel-heading">
-            <p class="lesson-kicker">Get in touch</p>
-            <h2>Questions? Problems? Ideas?</h2>
+            <p class="lesson-kicker">Contact</p>
+            <h1>Get in touch</h1>
             <p class="panel-subtitle">Found a mistake, got stuck, or have a suggestion for the site? Send me an email.</p>
           </div>
           <div class="contact-area">
@@ -1196,22 +691,22 @@
               <p>Email me at:</p>
               <div class="contact-actions">
                 <span class="contact-email">anonymous43656@gmail.com</span>
-                <button class="copy-email" type="button" id="copy-email">Copy email</button>
+                <button class="btn btn-primary" type="button" id="copy-email">Copy email</button>
               </div>
               <p class="contact-help" id="contact-help" role="status" aria-live="polite">Copy the address and paste it into your email app.</p>
             </div>
           </div>
         </section>
-        <section class="content-panel" id="panel-formula-sheet" role="tabpanel" aria-labelledby="tab-formula-sheet" tabindex="0" hidden>
+        <section class="content-panel card" id="panel-formula-sheet" role="tabpanel" aria-labelledby="tab-formula-sheet" tabindex="0" hidden>
           <div class="panel-heading">
             <p class="lesson-kicker">Quick reference</p>
-            <h2>SPH4U Formula Sheet</h2>
-            <p class="panel-subtitle">The formula sheet, right here whenever you need it.</p>
+            <h1>SPH4U Formula Sheet</h1>
+            <p class="panel-subtitle">Open it in the viewer to zoom in, or download a copy.</p>
           </div>
           <div class="formula-area">
             <div class="formula-actions">
-              <a class="pdf-link download-link" href="images/sph4u-formula-sheet.png" download>Download formula sheet</a>
-              <a class="pdf-link view-link" href="view/?file=formula-sheet&amp;title=SPH4U%20Formula%20Sheet" target="_blank" rel="noopener">Open full image <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-primary view-link" href="view/?file=formula-sheet&amp;title=SPH4U%20Formula%20Sheet" target="_blank" rel="noopener">Open full image <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary download-link" href="images/sph4u-formula-sheet.png" download>Download formula sheet</a>
             </div>
             <a class="formula-sheet-link view-link" href="view/?file=formula-sheet&amp;title=SPH4U%20Formula%20Sheet" target="_blank" rel="noopener" aria-label="Open the formula sheet in the zoomable viewer">
               <img class="formula-sheet-image" src="images/sph4u-formula-sheet.png" alt="SPH4U physics formula sheet with equations for kinematics, dynamics, energy, collisions, fields, waves, and relativity" width="1870" height="2420" loading="lazy">
@@ -1242,10 +737,10 @@
 
     function resourceCard(lesson, format) {
       const handwritten = format === 'handwritten';
-      const label = handwritten ? 'Handwritten solution' : 'Clean digital solution';
+      const label = handwritten ? 'Handwritten solution' : 'Digital solution';
       const description = handwritten
         ? 'Handwritten solutions, test-style answers'
-        : 'A cleaner, explanatory, and verified version';
+        : 'Typed, with the reason for each step';
       const file = `pdfs/lesson-${lesson.id}-${format}.pdf`;
       // View PDF opens the site's own viewer, so reading time counts as minutes viewed.
       const viewerHref = `view/?file=lesson-${lesson.id}-${format}&title=${encodeURIComponent(`${lesson.number} ${lesson.title}`)}`;
@@ -1254,18 +749,18 @@
         <article class="resource-card ${format}" data-pdf="${file}" data-lesson="${lesson.id}" data-format="${format}">
           <div class="card-top">
             <span class="card-icon" aria-hidden="true">${handwritten ? pencilIcon : screenIcon}</span>
-            <span class="format-tag">${handwritten ? 'Original working' : 'Polished version'}</span>
-            <span class="availability">Coming soon</span>
+            <span class="tag ${handwritten ? 'tag-orange' : 'tag-blue'}">${handwritten ? 'Original working' : 'Polished version'}</span>
+            <span class="tag availability">Coming soon</span>
           </div>
-          <h3>${label}</h3>
+          <h2>${label}</h2>
           <p>${description}</p>
           ${handwritten ? '<p class="resource-warning">Practice problems and homework may not be included in the handwritten copy. You can find them in the digital copy instead.</p>' : ''}
           <div class="resource-actions" hidden>
-            <a class="pdf-link view-link" href="${viewerHref}" target="_blank" rel="noopener">View PDF <span aria-hidden="true">↗</span></a>
-            <a class="pdf-link download-link" href="${file}" download>Download PDF</a>
+            <a class="btn btn-primary view-link" href="${viewerHref}" target="_blank" rel="noopener">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary download-link" href="${file}" download>Download PDF</a>
           </div>
           <div class="pdf-preview-wrap" hidden>
-            <p class="preview-label">Scrollable PDF preview</p>
+            <p class="preview-label">Preview</p>
             <p class="preview-status" role="status">Loading preview…</p>
             <div class="pdf-preview" role="region" aria-label="${label} preview" tabindex="0">
               <div class="pdf-pages"></div>
@@ -1278,9 +773,9 @@
     function pagerButton(lesson, direction) {
       if (!lesson) return '<span aria-hidden="true"></span>';
       return `
-              <button class="pager-link ${direction}" type="button" data-go="${lesson.id}" data-nav="${direction}">
-                <span class="pager-dir">${direction === 'prev' ? '← Previous' : 'Next →'}</span>
-                <span class="pager-name">${lesson.number} ${lesson.title}</span>
+              <button class="link-card pager-link ${direction}" type="button" data-go="${lesson.id}" data-nav="${direction}">
+                <span class="link-card-label">${direction === 'prev' ? '← Previous' : 'Next →'}</span>
+                <span class="link-card-title">${lesson.number} ${lesson.title}</span>
               </button>`;
     }
 
@@ -1310,18 +805,15 @@
           <span class="tab-title">${lesson.title}</span>
           <span class="tab-keys" aria-hidden="true"></span>
           <span class="visually-hidden tab-status"></span>
-          <span class="tab-arrow" aria-hidden="true">→</span>
         </button>`);
 
       lessonContent.insertAdjacentHTML('beforeend', `
-        <section class="content-panel" id="panel-${lesson.id}" role="tabpanel" aria-labelledby="tab-${lesson.id}" tabindex="0" data-unit="${unit}" hidden>
+        <section class="content-panel card" id="panel-${lesson.id}" role="tabpanel" aria-labelledby="tab-${lesson.id}" tabindex="0" data-unit="${unit}" hidden>
           <div class="panel-heading">
-            <p class="lesson-kicker">Mr. Kassil's SPH4U lessons</p>
-            <h2><span class="lesson-number">${lesson.number}</span> ${lesson.title}</h2>
-            <p class="panel-subtitle">Choose the version that works best for you.</p>
+            <p class="lesson-kicker">Unit ${unit}${unitNames[unit] ? ` · ${unitNames[unit]}` : ''}</p>
+            <h1>${lesson.number} ${lesson.title}</h1>
           </div>
           <div class="resource-area">
-            <p class="resource-intro">Two ways to follow the solution: the original handwritten process or a cleaned-up digital copy.</p>
             <div class="resource-grid">
               ${resourceCard(lesson, 'handwritten')}
               ${resourceCard(lesson, 'digital')}
@@ -1613,7 +1105,7 @@
     function markAvailable(card) {
       const status = card.querySelector('.availability');
       status.textContent = 'Available';
-      status.classList.add('available');
+      status.classList.add('available', 'tag-green');
       card.classList.add('is-available');
       card.querySelector('.resource-actions').hidden = false;
       card.querySelector('.pdf-preview-wrap').hidden = false;
@@ -1905,9 +1397,15 @@
     })();
   </script>
   <script type="module">
-    import * as pdfjs from './vendor/pdf.min.mjs';
-
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', location.href).href;
+    // pdf.js (about 130 KB) loads the first time a preview scrolls into view, not with the page.
+    let pdfjsLoading;
+    function loadPdfjs() {
+      pdfjsLoading ??= import('./vendor/pdf.min.mjs').then(pdfjs => {
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', location.href).href;
+        return pdfjs;
+      });
+      return pdfjsLoading;
+    }
 
     async function loadPreview(card) {
       if (card.dataset.previewLoaded) return;
@@ -1917,6 +1415,7 @@
       const status = card.querySelector('.preview-status');
 
       try {
+        const pdfjs = await loadPdfjs();
         const pdf = await pdfjs.getDocument(card.dataset.pdf).promise;
         const firstPage = await pdf.getPage(1);
         const baseSize = firstPage.getViewport({ scale: 1 });
@@ -1927,6 +1426,7 @@
           placeholder.className = 'pdf-page';
           placeholder.dataset.page = String(number);
           placeholder.style.aspectRatio = `${baseSize.width} / ${baseSize.height}`;
+          placeholder.setAttribute('role', 'img');
           placeholder.setAttribute('aria-label', `Page ${number} of ${pdf.numPages}`);
           pages.appendChild(placeholder);
           placeholders.push(placeholder);

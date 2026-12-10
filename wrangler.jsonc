@@ -7,6 +7,8 @@
     "command": "node tools/sync-posted.mjs"
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    // Addresses that don't exist get 404.html instead of an empty page.
+    "not_found_handling": "404-page"
   }
 }
