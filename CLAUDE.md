@@ -43,6 +43,10 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
   unit progress bars, What's new and the "new" dots. No code change is needed.
 - If the list isn't updated, Cloudflare's build adds the missing PDF anyway,
   dated the day it went live, but only in the deployed copy, so commit it.
+- Read the tool's warnings: it lists PDFs that won't show (wrong name, or no
+  lesson with that id in `lessons.js`) and files over the size limit. It stops
+  with an error if `lessons.js` can't be read, which also stops the deploy, so
+  the live site keeps its previous version.
 - Dates are when a PDF reached this repo. The first 26 (Oct 20, 2026) are the day
   the repo was created; earlier posting dates on the old site aren't known.
 - Keep each file under 25 MiB (Cloudflare's per-file limit for static assets;
@@ -63,8 +67,8 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
 - Unit names (for the home-page unit cards and search) are `window.SITE_UNITS`
   in `lessons.js`. Unit colours are the `[data-unit="N"]` rules in `index.html`
   (units 1–5 are defined). A unit card with no lessons shows "Coming later".
-- Lesson-specific warnings on the handwritten card are hard-coded in
-  `resourceCard()` (currently for `1-2` and `1-3b`).
+- The practice-problems notice on every handwritten card is hard-coded in
+  `resourceCard()`.
 - The banner text under the header is `<p class="handwritten-notice">`.
 
 ## Other files
@@ -74,6 +78,12 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
   and reads `lessons.js` and `pdfs/posted.json` for the Handwritten/Digital
   switch and Previous/Next. `view/?file=formula-sheet` shows the formula sheet
   image with zoom.
+- pdf.js (`vendor/`, the "legacy" build for older browsers) is loaded with its
+  version in the address (`?v=5.6.205`), and `_headers` lets browsers keep it for
+  a year. When updating it, change `?v=` in both `index.html` and
+  `view/index.html`, or students keep the old copy.
+- To save memory, the home page keeps only the last 6 PDF previews loaded, and
+  the viewer drops drawn pages far from the screen and redraws them on return.
 - Remembered only in the student's browser (localStorage): `postedKeysSeen`
   (for "new" dots) and `viewerPosition:<file>` (reopen where they left off).
 - Phones and windows up to 920 px wide get the "Lessons" button instead of the
@@ -86,7 +96,8 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
 - `wrangler.jsonc` tells Cloudflare to publish this folder as static assets
   and to run `node tools/sync-posted.mjs` first.
   `.assetsignore` keeps `.git` and repo-only files off the live site; add any
-  new non-site file (notes, configs) to it.
+  new non-site file (notes, configs) to it. `_headers` (cache rules) is read by
+  Cloudflare and isn't published as a page.
 
 ## Testing locally
 
