@@ -31,7 +31,7 @@ window.SITE_LESSONS = [
   { id: '2-4', number: '2.4', title: 'Pulleys and Strings' },
   { id: '2-5', number: '2.5', title: 'Complex Systems' },
   { id: '2-5b', number: '2.5b', title: 'Problem Solving' },
-  { id: '2-6', number: '2.6', title: 'Apparent Motion' },
+  { id: '2-6', number: '2.6', title: 'Apparent Weight' },
   { id: '2-7', number: '2.7', title: 'Circular Motion' },
   { id: '2-8', number: '2.8', title: 'Forces Analysis in Uniform Circular Motion' },
   { id: '2-9b', number: '2.9b', title: 'Problem Solving' },
