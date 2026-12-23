@@ -100,7 +100,6 @@
       text-transform: uppercase;
       letter-spacing: .06em;
     }
-    .handwritten-notice span { display: block; }
     .update-note {
       grid-column: 3;
       grid-row: 1;
@@ -322,29 +321,6 @@
       line-height: 1.12;
       letter-spacing: -.035em;
     }
-    .hero-punch {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 34px;
-      padding: 10px 14px;
-      border: 1px solid rgba(255,138,61,.55);
-      border-radius: 999px;
-      background: rgba(255,138,61,.12);
-      color: #ffe2ce;
-      font-weight: 800;
-    }
-    .hero-punch::before { content: "→"; color: var(--orange); }
-    .hero-features { display: flex; flex-wrap: wrap; gap: 11px; }
-    .hero-feature {
-      padding: 9px 13px;
-      border: 1px solid rgba(255,255,255,.15);
-      border-radius: 10px;
-      background: rgba(255,255,255,.07);
-      color: #c8d8e3;
-      font-size: .85rem;
-      font-weight: 750;
-    }
     .textbook-note {
       margin: 22px 0 0;
       color: var(--muted);
@@ -459,7 +435,7 @@
     }
     .resource-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .resource-actions[hidden] { display: none; }
-    .resource-actions .pdf-link { flex: 1 1 0; min-width: 0; padding: 11px 14px; font-size: .88rem; }
+    .resource-actions .pdf-link { flex: 1 1 0; min-width: min-content; padding: 11px 14px; font-size: .88rem; }
     .availability {
       margin-left: auto;
       padding: 4px 9px;
@@ -626,8 +602,8 @@
 
 
     /* Icons on the solution cards */
-    .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .card-top .format-tag { margin-bottom: 0; }
+    .card-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .card-top .format-tag { flex: 1 1 0; min-width: min-content; max-width: max-content; margin-bottom: 0; }
     .card-icon {
       flex: none;
       display: grid;
@@ -685,24 +661,19 @@
       .course-line { font-size: .68rem; gap: 7px; text-align: center; }
       .home-hero { min-height: 0; padding: 28px 20px 24px; }
       .home-copy h1 { padding: .5em .7em; border-radius: 12px; }
+      .panel-heading { padding: 29px 24px 25px; }
+      .resource-area, .contact-area, .formula-area { padding: 25px 22px 34px; }
+      .resource-grid { grid-template-columns: minmax(0, 1fr); }
+      .pdf-preview { height: 380px; }
+      .content-panel { min-height: 520px; border-radius: 19px; }
     }
     @media (max-width: 350px) {
       .home-hero { padding-left: 16px; padding-right: 16px; }
       .home-copy h1 { padding: .5em .55em; letter-spacing: -.04em; }
-      .hero-punch { border-radius: 14px; align-items: flex-start; }
-      .panel-heading { padding: 29px 24px 25px; }
-      .resource-area { padding: 25px 22px 34px; }
-      .contact-area { padding: 25px 22px 34px; }
-      .formula-area { padding: 25px 22px 34px; }
-      .resource-grid { grid-template-columns: 1fr; }
-      .pdf-preview { height: 380px; }
-      .content-panel { min-height: 520px; border-radius: 19px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .lesson-tab, .tab-arrow, .resource-card, .pdf-link { transition: none; }
-    }
-    @media (max-width: 1280px) {
     }
     @media (max-width: 1100px) {
       .hero-units { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1000,7 +971,7 @@
     <div class="header-inner">
       <p class="handwritten-notice"><strong>New · Unit 4: Fields added / Answer keys are being worked on and posted</strong></p>
       <p class="site-name"><img class="site-logo" src="favicon.svg" alt="" width="64" height="64"><span>karolsolveskassil<span class="dot">.</span>ca</span></p>
-      <p class="update-note"><strong>Last updated · Dec 13, 2026 at 5:20 PM EST</strong></p>
+      <p class="update-note"><strong>Last updated · Dec 22, 2026 at 11:43 PM EST</strong></p>
     </div>
   </header>
 
@@ -1301,9 +1272,13 @@
         </details>`);
     }
 
+    // Search ignores capitals, accents and apostrophes, so "amperes" finds "Ampère's"
+    // and the curly apostrophe phones type still finds "Newton's".
+    const searchText = text => text.normalize('NFD').replace(/[\u0300-\u036f'‘’]/g, '').toLowerCase();
+
     lessons.forEach((lesson, index) => {
       const unit = unitOf(lesson);
-      const search = `${lesson.number} ${lesson.title} unit ${unit} ${unitNames[unit] || ''}`.toLowerCase();
+      const search = searchText(`${lesson.number} ${lesson.title} unit ${unit} ${unitNames[unit] || ''}`);
       document.querySelector(`#unit-${unit}-tabs`).insertAdjacentHTML('beforeend', `
         <button class="lesson-tab" type="button" role="tab" id="tab-${lesson.id}" aria-controls="panel-${lesson.id}" aria-selected="false" tabindex="-1" data-panel="${lesson.id}" data-unit="${unit}" data-search="${search}">
           <span class="tab-code">${lesson.number}</span>
@@ -1338,7 +1313,7 @@
     const tabs = Array.from(document.querySelectorAll('.lesson-tab'));
     const panels = Array.from(document.querySelectorAll('.content-panel'));
     for (const tab of tabs) {
-      if (!tab.dataset.search) tab.dataset.search = tab.querySelector('.tab-title').textContent.toLowerCase();
+      if (!tab.dataset.search) tab.dataset.search = searchText(tab.querySelector('.tab-title').textContent);
     }
 
     function updateTabStops() {
@@ -1366,9 +1341,8 @@
     });
 
     // Brings the chosen page into view: the menu bar on phones, the panel on wider screens.
-    function scrollToContent(always = false) {
-      const target = navigationMedia.matches ? lessonNav : lessonContent;
-      if (always || target.getBoundingClientRect().top < 0) target.scrollIntoView({ block: 'start' });
+    function scrollToContent() {
+      (navigationMedia.matches ? lessonNav : lessonContent).scrollIntoView({ block: 'start' });
     }
 
     function tabLabel(tab) {
@@ -1703,7 +1677,7 @@
       if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       selectPanel(link.dataset.go);
-      scrollToContent(true);
+      scrollToContent();
     });
 
     // "New" dots: keys added since this browser's last visit. The list of keys already
@@ -1711,8 +1685,9 @@
     const seenKey = 'postedKeysSeen';
     const newKey = 'postedKeysNew';
     function findNewKeys() {
-      const current = Object.entries(posted)
-        .flatMap(([id, formats]) => Object.keys(formats).map(format => `${id}:${format}`));
+      // Only lessons on the site: a dot for any other PDF could never be cleared.
+      const current = lessons
+        .flatMap(({ id }) => Object.keys(posted[id] || {}).map(format => `${id}:${format}`));
       try {
         const thisVisit = sessionStorage.getItem(newKey);
         if (thisVisit !== null) return JSON.parse(thisVisit);
@@ -1785,7 +1760,7 @@
     const unitGroupList = Array.from(document.querySelectorAll('.unit-group'));
     let openBeforeSearch = null;
     function runSearch() {
-      const words = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const words = searchText(searchInput.value).split(/\s+/).filter(Boolean);
       if (!words.length) {
         clearSearch();
         return;
@@ -1823,7 +1798,7 @@
     searchInput.addEventListener('keydown', event => {
       if (event.key === 'Enter') {
         event.preventDefault();
-        tabs.find(tab => !tab.hidden)?.click();
+        if (searchInput.value) tabs.find(tab => !tab.hidden)?.click(); // Nothing typed: stay on this page.
       } else if (event.key === 'Escape' && searchInput.value) {
         event.stopPropagation();
         clearSearch();
@@ -1835,7 +1810,7 @@
       const button = event.target.closest('.pager-link');
       if (!button) return;
       selectPanel(button.dataset.go);
-      scrollToContent(true);
+      scrollToContent();
     });
 
     tabs.forEach(tab => {
@@ -1845,7 +1820,7 @@
         if (navigationMedia.matches && lessonNav.classList.contains('is-open')) {
           if (searchInput.value) clearSearch();
           setNavOpen(false);
-          scrollToContent(true);
+          scrollToContent();
         }
       });
       tab.addEventListener('keydown', event => {
@@ -1905,96 +1880,127 @@
     })();
   </script>
   <script type="module">
-    import * as pdfjs from './vendor/pdf.min.mjs';
-
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs', location.href).href;
+    // Previews load when they come into view. pdf.js is downloaded for the first one only,
+    // and all previews share one background worker.
+    const KEPT_PREVIEWS = 6; // About three lessons; older ones are unloaded to save memory.
+    const previews = new Map(); // card -> { task, observer, ready, failed }, least recently shown first
+    let library = null;
+    function loadLibrary() {
+      library ??= import('./vendor/pdf.min.mjs?v=5.6.205').then(pdfjs => {
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdf.worker.min.mjs?v=5.6.205', location.href).href;
+        return { pdfjs, worker: new pdfjs.PDFWorker() };
+      });
+      library.catch(() => { library = null; }); // Try again with the next preview.
+      return library;
+    }
 
     async function loadPreview(card) {
-      if (card.dataset.previewLoaded) return;
-      card.dataset.previewLoaded = 'true';
+      const preview = { task: null, observer: null, ready: false, failed: false };
+      previews.set(card, preview);
+      const unloaded = () => previews.get(card) !== preview;
       const viewer = card.querySelector('.pdf-preview');
       const pages = card.querySelector('.pdf-pages');
       const status = card.querySelector('.preview-status');
+      status.textContent = 'Loading preview…';
+      status.hidden = false;
 
       try {
-        const pdf = await pdfjs.getDocument(card.dataset.pdf).promise;
+        const { pdfjs, worker } = await loadLibrary();
+        if (unloaded()) return;
+        // Where the server allows it, fetch only the pages being looked at, not the whole file.
+        preview.task = pdfjs.getDocument({ url: card.dataset.pdf, worker, disableAutoFetch: true, disableStream: true });
+        const pdf = await preview.task.promise;
         const firstPage = await pdf.getPage(1);
+        if (unloaded()) return;
         const baseSize = firstPage.getViewport({ scale: 1 });
-        const placeholders = [];
 
+        async function renderPage(placeholder) {
+          try {
+            const number = Number(placeholder.dataset.page);
+            const page = number === 1 ? firstPage : await pdf.getPage(number);
+            const width = Math.min(placeholder.clientWidth, 800);
+            if (!width) { // The student switched lessons first; draw it when they come back.
+              preview.observer.observe(placeholder);
+              return;
+            }
+            const original = page.getViewport({ scale: 1 });
+            const resolution = Math.min(window.devicePixelRatio || 1, 2);
+            const viewport = page.getViewport({ scale: width / original.width * resolution });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(viewport.width);
+            canvas.height = Math.round(viewport.height);
+            await page.render({ canvasContext: canvas.getContext('2d'), canvas, viewport }).promise;
+            if (unloaded()) return;
+            placeholder.replaceChildren(canvas);
+            placeholder.style.aspectRatio = `${original.width} / ${original.height}`;
+            if (!preview.failed) status.hidden = true;
+          } catch {
+            if (unloaded()) return;
+            preview.failed = true;
+            placeholder.textContent = 'This page could not be previewed. Use View PDF above.';
+            status.textContent = 'Some pages could not be previewed. Use View PDF above.';
+            status.hidden = false;
+          }
+        }
+
+        preview.observer = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            preview.observer.unobserve(entry.target);
+            renderPage(entry.target);
+          }
+        }, { root: viewer, rootMargin: '300px 0px' });
         for (let number = 1; number <= pdf.numPages; number++) {
           const placeholder = document.createElement('div');
           placeholder.className = 'pdf-page';
           placeholder.dataset.page = String(number);
           placeholder.style.aspectRatio = `${baseSize.width} / ${baseSize.height}`;
           placeholder.setAttribute('aria-label', `Page ${number} of ${pdf.numPages}`);
-          pages.appendChild(placeholder);
-          placeholders.push(placeholder);
+          pages.append(placeholder);
+          preview.observer.observe(placeholder);
         }
-
-        async function renderPage(placeholder) {
-          if (placeholder.dataset.rendering) return;
-          placeholder.dataset.rendering = 'true';
-          try {
-            const number = Number(placeholder.dataset.page);
-            const page = number === 1 ? firstPage : await pdf.getPage(number);
-            const original = page.getViewport({ scale: 1 });
-            const width = Math.min(placeholder.clientWidth, 800);
-            const scale = width / original.width;
-            const resolution = Math.min(window.devicePixelRatio || 1, 2);
-            const viewport = page.getViewport({ scale: scale * resolution });
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(viewport.width);
-            canvas.height = Math.round(viewport.height);
-            await page.render({ canvasContext: canvas.getContext('2d'), canvas, viewport }).promise;
-            placeholder.replaceChildren(canvas);
-            placeholder.style.aspectRatio = `${original.width} / ${original.height}`;
-            status.hidden = true;
-          } catch {
-            placeholder.textContent = 'This page could not be previewed. Use View PDF above.';
-            status.textContent = 'Some pages could not be previewed. Use View PDF above.';
-          }
-        }
-
-        if ('IntersectionObserver' in window) {
-          const observer = new IntersectionObserver(entries => {
-            for (const entry of entries) {
-              if (!entry.isIntersecting) continue;
-              observer.unobserve(entry.target);
-              renderPage(entry.target);
-            }
-          }, { root: viewer, rootMargin: '300px 0px' });
-          placeholders.forEach(placeholder => observer.observe(placeholder));
-        } else {
-          for (const placeholder of placeholders) await renderPage(placeholder);
-        }
+        preview.ready = true;
       } catch {
+        if (unloaded()) return;
+        unloadPreview(card); // Opening the lesson again retries.
         status.textContent = 'Preview unavailable on this device. Use View PDF above.';
       }
     }
 
+    function unloadPreview(card) {
+      const { task, observer } = previews.get(card);
+      previews.delete(card);
+      observer?.disconnect();
+      task?.destroy().catch(() => {});
+      const pages = card.querySelector('.pdf-pages');
+      for (const canvas of pages.querySelectorAll('canvas')) canvas.width = canvas.height = 0; // Frees memory in Safari.
+      pages.replaceChildren();
+    }
+
+    // Lessons the student has left: stop previews still downloading and unload the oldest.
+    function tidyPreviews() {
+      for (const [card, preview] of [...previews]) {
+        if (!card.closest('.content-panel').hidden) continue;
+        if (!preview.ready || previews.size > KEPT_PREVIEWS) unloadPreview(card);
+      }
+    }
+
     if (location.protocol !== 'file:') {
-      const previewObserver = 'IntersectionObserver' in window
-        ? new IntersectionObserver(entries => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                previewObserver.unobserve(entry.target);
-                loadPreview(entry.target.closest('[data-pdf]'));
-              }
-            }
-          }, { rootMargin: '250px 0px' })
-        : null;
-      for (const card of document.querySelectorAll('[data-pdf]')) {
-        if (previewObserver) previewObserver.observe(card.querySelector('.pdf-preview-wrap'));
-        else if (card.closest('.content-panel:not([hidden])')) loadPreview(card);
-      }
-      if (!previewObserver) {
-        document.querySelector('#tab-list').addEventListener('click', event => {
-          const tab = event.target.closest('[data-panel]');
-          if (!tab) return;
-          document.querySelectorAll(`#panel-${tab.dataset.panel} [data-pdf]`).forEach(loadPreview);
-        });
-      }
+      const previewObserver = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          const card = target.closest('[data-pdf]');
+          const preview = previews.get(card);
+          if (preview) { // Already loaded: just mark it as the most recently shown.
+            previews.delete(card);
+            previews.set(card, preview);
+          } else {
+            loadPreview(card);
+          }
+        }
+        tidyPreviews();
+      }, { rootMargin: '250px 0px' });
+      for (const wrap of document.querySelectorAll('.pdf-preview-wrap')) previewObserver.observe(wrap);
     }
   </script>
 </body>
