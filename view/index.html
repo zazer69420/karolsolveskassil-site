@@ -574,9 +574,6 @@
   </script>
 
   <script type="module">
-    import * as pdfjs from '/vendor/pdf.min.mjs';
-    pdfjs.GlobalWorkerOptions.workerSrc = new URL('/vendor/pdf.worker.min.mjs', location.href).href;
-
     const status = document.getElementById('status');
     const pagesEl = document.getElementById('pages');
     const zoomOut = document.getElementById('zoom-out');
@@ -589,7 +586,7 @@
     const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3];
     let zoom = 1;
     let pdf = null;
-    const pages = []; // { element, number, viewport (scale 1), task, renderedAt }
+    const pages = []; // { element, number, viewport (scale 1), canvas, task, job, renderedAt }
 
     function showProblem(message) {
       status.innerHTML = message;
@@ -602,51 +599,97 @@
     function fitWidth() {
       return Math.max(260, Math.min(pagesEl.clientWidth - 32, 900));
     }
-    function cssWidthFor(page) {
+    function pageWidth() {
       return Math.round(fitWidth() * zoom);
     }
     function sizePage(page) {
-      const width = cssWidthFor(page);
+      const width = pageWidth();
       page.element.style.width = `${width}px`;
       page.element.style.height = `${Math.round(width * page.viewport.height / page.viewport.width)}px`;
     }
 
+    const MAX_CANVAS_PIXELS = 4090 * 4090; // iPhones and iPads show a blank page above 4096 × 4096.
+    const MAX_KEPT_PIXELS = 3 * MAX_CANVAS_PIXELS; // Drawn pages kept in memory, about 200 MB.
+    const NEAR_VIEW = 600; // Pages this many pixels above or below the screen are drawn early.
+
     async function renderPage(page) {
       if (page.image) return; // The formula sheet is an image; the browser scales it.
-      const width = cssWidthFor(page);
+      const width = pageWidth();
       if (page.renderedAt === width) return;
+      stopRendering(page);
+      const job = page.job = {}; // Replaced if this page is redrawn or scrolled away meanwhile.
       page.renderedAt = width;
-      if (page.task) page.task.cancel();
+      const label = page.element.querySelector('.page-number');
       try {
         const pdfPage = await pdf.getPage(page.number);
+        if (page.job !== job) return;
         // Sharp on high-density screens, but capped so very large zooms stay fast.
-        const ratio = Math.min(window.devicePixelRatio || 1, 2, 4096 / width);
+        const height = width * page.viewport.height / page.viewport.width;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2, 4096 / width, Math.sqrt(MAX_CANVAS_PIXELS / (width * height)));
         const viewport = pdfPage.getViewport({ scale: width / page.viewport.width * ratio });
         const canvas = document.createElement('canvas');
         canvas.width = Math.round(viewport.width);
         canvas.height = Math.round(viewport.height);
         page.task = pdfPage.render({ canvasContext: canvas.getContext('2d'), canvas, viewport });
         await page.task.promise;
+        if (page.job !== job) return;
         page.task = null;
-        page.element.querySelector('canvas')?.remove();
+        removeCanvas(page);
+        page.canvas = canvas;
         page.element.prepend(canvas);
-      } catch (error) {
-        if (error?.name === 'RenderingCancelledException') return;
+        label.textContent = `${page.number} / ${pages.length}`;
+        releaseFarPages();
+      } catch {
+        if (page.job !== job) return; // Cancelled on purpose.
+        page.task = null;
         page.renderedAt = null;
-        page.element.querySelector('.page-number').textContent = `Page ${page.number} could not be shown`;
+        label.textContent = `Page ${page.number} could not be shown`;
+      }
+    }
+    function stopRendering(page) {
+      page.job = null;
+      page.task?.cancel();
+      page.task = null;
+    }
+    function removeCanvas(page) {
+      if (!page.canvas) return;
+      page.canvas.remove();
+      page.canvas.width = page.canvas.height = 0; // Frees memory in Safari.
+      page.canvas = null;
+    }
+    // How far a page is above or below the screen, in pixels.
+    function distanceFromView(page) {
+      const box = page.element.getBoundingClientRect();
+      return Math.max(box.top - innerHeight, -box.bottom, 0);
+    }
+    // Long solutions would fill a phone's memory, so the drawn pages furthest from the
+    // screen are dropped. They are drawn again when scrolled back to.
+    function releaseFarPages() {
+      const drawn = pages.filter(page => page.canvas);
+      let pixels = drawn.reduce((sum, page) => sum + page.canvas.width * page.canvas.height, 0);
+      if (pixels <= MAX_KEPT_PIXELS) return;
+      const byDistance = drawn.map(page => ({ page, distance: distanceFromView(page) })).sort((a, b) => b.distance - a.distance);
+      for (const { page, distance } of byDistance) {
+        if (pixels <= MAX_KEPT_PIXELS || distance <= NEAR_VIEW + 100) return;
+        pixels -= page.canvas.width * page.canvas.height;
+        stopRendering(page);
+        removeCanvas(page);
+        page.renderedAt = null;
       }
     }
 
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) renderPage(pages[Number(entry.target.dataset.index)]);
+        const page = pages[Number(entry.target.dataset.index)];
+        if (entry.isIntersecting) {
+          renderPage(page);
+        } else if (page.job && !page.canvas) { // Scrolled past before it was drawn.
+          stopRendering(page);
+          page.renderedAt = null;
+        }
       }
-    }, { rootMargin: '600px 0px' });
+    }, { rootMargin: `${NEAR_VIEW}px 0px` });
 
-    function isNearView(element) {
-      const box = element.getBoundingClientRect();
-      return box.bottom > -600 && box.top < innerHeight + 600;
-    }
     function applyZoom(newZoom) {
       // Keep the same spot in the document in view while zooming.
       const scrollRatio = document.documentElement.scrollHeight
@@ -655,9 +698,10 @@
       zoomFit.textContent = `${Math.round(zoom * 100)}%`;
       zoomOut.disabled = zoom <= ZOOMS[0];
       zoomIn.disabled = zoom >= ZOOMS[ZOOMS.length - 1];
+      laidOutWidth = pagesEl.clientWidth;
       for (const page of pages) sizePage(page);
       scrollTo(scrollX, scrollRatio * document.documentElement.scrollHeight);
-      for (const page of pages) if (isNearView(page.element)) renderPage(page);
+      for (const page of pages) if (distanceFromView(page) < NEAR_VIEW) renderPage(page);
     }
     zoomIn.addEventListener('click', () => {
       const next = ZOOMS.find(level => level > zoom);
@@ -669,10 +713,14 @@
     });
     zoomFit.addEventListener('click', () => applyZoom(1));
 
+    // Only a new width changes the layout; the height changes whenever pages are added or zoomed.
+    let laidOutWidth = 0;
     let resizeTimer;
     new ResizeObserver(() => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => { if (pages.length) applyZoom(zoom); }, 150);
+      resizeTimer = setTimeout(() => {
+        if (pages.length && pagesEl.clientWidth !== laidOutWidth) applyZoom(zoom);
+      }, 150);
     }).observe(pagesEl);
 
     // ----- Page number, jump to page, and reopening where the student left off -----
@@ -700,13 +748,14 @@
       scrollTo(scrollX, scrollY + target);
     }
     pageInput.addEventListener('change', () => {
+      if (!pages.length) return;
       const number = Math.round(Number(pageInput.value));
-      if (number >= 1 && pages.length) scrollToPosition(number);
+      if (number >= 1) scrollToPosition(number);
+      // Correct an empty box or a page that doesn't exist.
+      if (!(number >= 1 && number <= pages.length)) pageInput.value = String(number > pages.length ? pages.length : currentPosition().page);
     });
     pageInput.addEventListener('keydown', event => {
-      if (event.key !== 'Enter') return;
-      event.preventDefault();
-      pageInput.dispatchEvent(new Event('change'));
+      if (event.key === 'Enter') pageInput.blur(); // Leaving the box jumps to the page, once.
     });
 
     const resumeNote = document.getElementById('resume-note');
@@ -795,35 +844,41 @@
         return;
       }
       const pdfPath = viewerFile.path;
+      let viewports;
       try {
+        const pdfjs = await import('/vendor/pdf.min.mjs?v=5.6.205');
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL('/vendor/pdf.worker.min.mjs?v=5.6.205', location.href).href;
         pdf = await pdfjs.getDocument(pdfPath).promise;
+        const first = (await pdf.getPage(1)).getViewport({ scale: 1 });
+        // A page that can't be read gets the first page's size and its own message when shown.
+        viewports = await Promise.all(Array.from({ length: pdf.numPages }, (_, index) => (index
+          ? pdf.getPage(index + 1).then(page => page.getViewport({ scale: 1 }), () => first) : first)));
       } catch {
         showProblem(`This solution couldn't be loaded. It may not be published yet. <a href="/">Go back to the lessons</a> or <a href="${pdfPath}">open the PDF file directly</a>.`);
         return;
       }
-      const first = await pdf.getPage(1);
-      const baseViewport = first.getViewport({ scale: 1 });
-      for (let number = 1; number <= pdf.numPages; number++) {
+      laidOutWidth = pagesEl.clientWidth;
+      viewports.forEach((viewport, index) => {
+        const number = index + 1;
         const element = document.createElement('div');
         element.className = 'page';
-        element.dataset.index = String(number - 1);
+        element.dataset.index = String(index);
         element.setAttribute('role', 'img');
-        element.setAttribute('aria-label', `Page ${number} of ${pdf.numPages}`);
-        element.innerHTML = `<span class="page-number" aria-hidden="true">${number} / ${pdf.numPages}</span>`;
-        const viewport = number === 1 ? baseViewport : (await pdf.getPage(number)).getViewport({ scale: 1 });
-        const page = { element, number, viewport, task: null, renderedAt: null };
+        element.setAttribute('aria-label', `Page ${number} of ${viewports.length}`);
+        element.innerHTML = `<span class="page-number" aria-hidden="true">${number} / ${viewports.length}</span>`;
+        const page = { element, number, viewport, canvas: null, task: null, job: null, renderedAt: null };
         pages.push(page);
         sizePage(page);
-        pagesEl.append(element);
-        observer.observe(element);
-      }
+      });
+      pagesEl.append(...pages.map(page => page.element));
       status.hidden = true;
       zoomOut.disabled = zoom <= ZOOMS[0];
-      document.getElementById('page-total').textContent = String(pdf.numPages);
-      pageInput.max = String(pdf.numPages);
+      document.getElementById('page-total').textContent = String(pages.length);
+      pageInput.max = String(pages.length);
       pageJump.hidden = false;
       document.getElementById('viewer-pager').hidden = !viewerFile.inLessonList;
       restorePosition();
+      for (const page of pages) observer.observe(page.element); // After restoring, so only pages in view are drawn.
     }
     load();
   </script>

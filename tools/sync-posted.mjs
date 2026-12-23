@@ -2,7 +2,7 @@
 // Run it after adding a PDF:  node tools/sync-posted.mjs
 // Cloudflare also runs it before every deploy (see wrangler.jsonc), so a PDF
 // uploaded without a list entry still appears, dated the day it went live.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 
 const listPath = new URL('../pdfs/posted.json', import.meta.url);
 const pdfDir = new URL('../pdfs/', import.meta.url);
@@ -20,10 +20,24 @@ try {
   }
 }
 
+// Lesson ids from lessons.js, to warn about PDFs that have no lesson to appear under.
+globalThis.window = {};
+await import('../lessons.js');
+const lessonIds = new Set(window.SITE_LESSONS.map(lesson => lesson.id));
+
 const onDisk = new Set();
+const warnings = [];
 for (const name of readdirSync(pdfDir)) {
   const match = name.match(/^lesson-([a-z0-9-]+)-(handwritten|digital)\.pdf$/);
-  if (match) onDisk.add(`${match[1]}:${match[2]}`);
+  if (match) {
+    onDisk.add(`${match[1]}:${match[2]}`);
+    if (!lessonIds.has(match[1])) warnings.push(`${name} won't show: lessons.js has no lesson with id "${match[1]}"`);
+  } else if (/\.pdf$/i.test(name)) {
+    warnings.push(`${name} is ignored: rename it to lesson-<id>-handwritten.pdf or lesson-<id>-digital.pdf`);
+  }
+  if (statSync(new URL(encodeURIComponent(name), pdfDir)).size > 25 * 1024 * 1024) {
+    warnings.push(`${name} is over 25 MiB: Cloudflare will refuse to publish the site`);
+  }
 }
 
 const changes = [];
@@ -59,3 +73,4 @@ const text = Object.keys(sorted).length
   : '{}\n';
 writeFileSync(listPath, text);
 console.log(changes.length ? `pdfs/posted.json: ${changes.join('; ')}` : 'pdfs/posted.json is up to date');
+for (const warning of warnings) console.warn(`Warning: ${warning}`);
