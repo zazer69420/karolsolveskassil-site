@@ -1,0 +1,4 @@
+# The site loads pdf.js with its version in the address (?v=5.6.205), so browsers can keep
+# it instead of checking for a new copy on every visit. Change ?v= when updating pdf.js.
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable

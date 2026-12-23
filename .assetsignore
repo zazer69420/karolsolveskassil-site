@@ -4,3 +4,6 @@ wrangler.jsonc
 CLAUDE.md
 pdfs/README.txt
 tools
+.wrangler
+node_modules
+.gitignore
