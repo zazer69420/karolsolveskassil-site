@@ -91,8 +91,16 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
 - Dark mode follows the device setting: the `prefers-color-scheme: dark`
   blocks at the end of the `<style>` in `index.html` and `view/index.html`.
   New colours need a dark version there too.
-- Visit/download counting goes to `https://events.karolsolveskassil.ca/`, a
-  separate service not in this repo.
+- `shared.js` counts visits, clicks and opened solutions for the private stats
+  page. `index.html` and `view/index.html` both load it. Its rules: a visit is a
+  fresh tab, or coming back after 30 minutes away; a tab on screen checks in
+  every 30 seconds and stops after 30 minutes without input; search engines and
+  scripted browsers aren't counted. It sends to
+  `https://events.karolsolveskassil.ca/`. That Worker, the stats page's Worker and
+  their database aren't in this repo.
+- To test the counting itself, the test browser has to look like a normal one:
+  start Chromium with `--disable-blink-features=AutomationControlled` and a
+  `--user-agent` without "Headless".
 - `wrangler.jsonc` tells Cloudflare to publish this folder as static assets
   and to run `node tools/sync-posted.mjs` first.
   `.assetsignore` keeps `.git` and repo-only files off the live site; add any

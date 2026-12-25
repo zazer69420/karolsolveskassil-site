@@ -311,6 +311,7 @@
   </div>
 
   <script src="/lessons.js"></script>
+  <script src="/shared.js"></script>
   <script>
     // ----- Which solution to show -----
     const params = new URLSearchParams(location.search);
@@ -388,94 +389,9 @@
         .catch(() => { /* Links stay pointed at the same version. */ });
     }
 
-    // ----- Tracking: same rules as the main page -----
-    // The lesson page passes its visit ID (v) so reading here continues that visit
-    // instead of counting a second one. It is removed from the address bar straight away.
-    const engagementApi = 'https://events.karolsolveskassil.ca/';
-    const optOutKey = 'siteEngagementOptOut';
-    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    function trackingOff() {
-      try { return document.cookie.split('; ').includes(`${optOutKey}=1`); }
-      catch { return false; }
-    }
-    const passedVisit = params.get('v');
-    try {
-      if (passedVisit && uuidPattern.test(passedVisit)) {
-        sessionStorage.setItem('siteEngagementVisitId', passedVisit);
-        sessionStorage.setItem('siteEngagementSource', 'direct');
-      }
-    } catch { /* Storage may be blocked; a new visit is used instead. */ }
-    if (params.has('v')) {
-      try {
-        const cleanUrl = new URL(location.href);
-        cleanUrl.searchParams.delete('v');
-        history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
-      } catch { /* The viewer still works if the address can't be cleaned. */ }
-    }
-    function visitIdForTab() {
-      let id = sessionStorage.getItem('siteEngagementVisitId');
-      if (!id) {
-        id = crypto.randomUUID();
-        sessionStorage.setItem('siteEngagementVisitId', id);
-      }
-      return id;
-    }
-    function browserIdForVisits() {
-      let id = localStorage.getItem('siteEngagementBrowserId');
-      if (!id) {
-        id = crypto.randomUUID();
-        localStorage.setItem('siteEngagementBrowserId', id);
-      }
-      return id;
-    }
-    function visitSource() {
-      try {
-        const saved = sessionStorage.getItem('siteEngagementSource');
-        if (saved) return saved;
-      } catch { /* Fall through. */ }
-      let source = 'direct';
-      if (document.referrer) {
-        try {
-          const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
-          if (host && host !== 'karolsolveskassil.ca' && !host.endsWith('.karolsolveskassil.ca')) source = host;
-        } catch { /* Keep "direct". */ }
-      }
-      try { sessionStorage.setItem('siteEngagementSource', source); } catch { /* Resent next time. */ }
-      return source;
-    }
-    function postEvent(path, body, keepalive) {
-      return fetch(new URL(path, engagementApi), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        keepalive,
-        cache: 'no-store'
-      });
-    }
-    // "phone", "tablet" or "computer" for the stats page's device split. Worked out
-    // from the screen size and whether the main pointer is touch, not the user agent.
-    function deviceType() {
-      try {
-        if (!matchMedia('(pointer: coarse)').matches) return 'computer';
-        return Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet';
-      } catch { return ''; }
-    }
-    async function sendPresence(visible) {
-      if (location.protocol === 'file:') return;
-      try {
-        if (trackingOff()) return;
-        await postEvent('presence', {
-          visitId: visitIdForTab(), browserId: browserIdForVisits(), visible,
-          ...(visible ? { source: visitSource(), device: deviceType() } : {})
-        }, !visible);
-      } catch { /* Reading still works if analytics fails. */ }
-    }
-    if (document.visibilityState === 'visible') sendPresence(true);
-    setInterval(() => {
-      if (document.visibilityState === 'visible') sendPresence(true);
-    }, 30000);
-    document.addEventListener('visibilitychange', () => sendPresence(document.visibilityState === 'visible'));
-    window.addEventListener('pagehide', () => sendPresence(false));
+    // ----- Counting for the private stats page (see shared.js) -----
+    const counter = window.siteCounter; // Missing if shared.js couldn't load; the viewer still works.
+    const solution = isFormulaSheet ? { lessonId: 'formula-sheet', format: 'sheet' } : { lessonId, format };
 
     // Record each solution the viewer opens, and how it was reached, so PDF views
     // include ones opened with the Handwritten/Digital switch or Previous/Next here.
@@ -488,34 +404,30 @@
       const how = link.closest('#format-switch') ? 'switch' : link.classList.contains('prev') ? 'prev' : 'next';
       try { sessionStorage.setItem(openedByKey, how); } catch { /* Counted as a direct open instead. */ }
     });
-    const navigation = performance.getEntriesByType?.('navigation')[0];
-    const reopened = Boolean(navigation && (navigation.type === 'reload' || navigation.type === 'back_forward'));
+    const reopened = Boolean(counter?.reopened);
     // One ID per opened solution. A refresh keeps it (and its reading time) instead of starting over.
     const openKey = `viewerOpen:${fileName}`;
     let openState = null;
     try { if (reopened) openState = JSON.parse(sessionStorage.getItem(openKey) || 'null'); }
     catch { /* Start a new open. */ }
-    if (!openState || typeof openState.id !== 'string' || !uuidPattern.test(openState.id)) {
+    if (!openState?.id) {
       openState = { id: '', seconds: 0 };
       try { openState.id = crypto.randomUUID(); } catch { /* No tracking without an ID. */ }
     }
     const openId = openState.id;
     (() => {
-      let how = passedVisit && uuidPattern.test(passedVisit) ? 'site' : 'direct';
+      let how = counter?.fromSite ? 'site' : 'direct';
       try {
         how = sessionStorage.getItem(openedByKey) || how;
         sessionStorage.removeItem(openedByKey);
       } catch { /* Keep the guess above. */ }
-      if (reopened) return;
-      if (location.protocol === 'file:' || !(lessonId || isFormulaSheet) || !openId) return;
-      try {
-        if (trackingOff()) return;
-        postEvent('pdf', {
-          openId, visitId: visitIdForTab(),
-          lessonId: isFormulaSheet ? 'formula-sheet' : lessonId,
-          format: isFormulaSheet ? 'sheet' : format, how
-        }, true).catch(() => {});
-      } catch { /* Reading still works if analytics fails. */ }
+      if (!counter?.visit() || !solution.lessonId || !openId) return;
+      // A refresh, or coming back to this tab later, can start a new visit without opening the
+      // solution again, so only note that the visit had this lesson on screen.
+      const noteLesson = () => counter.view(solution.lessonId);
+      if (reopened) noteLesson();
+      else counter.send('pdf', { openId, visitId: counter.visit(), ...solution, how });
+      counter.onNewVisit(noteLesson);
     })();
 
     // ----- Reading time and how far the solution was read -----
@@ -539,37 +451,29 @@
       lastTick = now;
     }, 1000);
     document.addEventListener('visibilitychange', () => { lastTick = Date.now(); });
-    function sendReading(leaving) {
-      if (location.protocol === 'file:' || !(lessonId || isFormulaSheet) || !openId || !readDepth.pages) return;
+    function sendReading() {
+      if (!counter?.visit() || !solution.lessonId || !openId || !readDepth.pages) return;
       const seconds = Math.min(Math.round(readSeconds), 14400);
       try { sessionStorage.setItem(openKey, JSON.stringify({ id: openId, seconds })); }
       catch { /* A refresh starts its time from zero instead. */ }
       const report = `${seconds}:${readDepth.page}`;
       if (seconds < 1 || report === lastSent) return;
-      try {
-        if (trackingOff()) return;
-        lastSent = report;
-        postEvent('reading', {
-          openId, visitId: visitIdForTab(),
-          lessonId: isFormulaSheet ? 'formula-sheet' : lessonId,
-          format: isFormulaSheet ? 'sheet' : format,
-          seconds, page: Math.min(readDepth.page, readDepth.pages), pages: readDepth.pages
-        }, leaving).catch(() => {});
-      } catch { /* Reading still works if analytics fails. */ }
+      lastSent = report;
+      counter.send('reading', {
+        openId, visitId: counter.visit(), ...solution,
+        seconds, page: Math.min(readDepth.page, readDepth.pages), pages: readDepth.pages
+      });
     }
-    setInterval(() => { if (document.visibilityState === 'visible') sendReading(false); }, 30000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendReading(true); });
-    addEventListener('pagehide', () => sendReading(true));
+    // The full time is sent when the tab is hidden or closed; the rest are backups.
+    setInterval(() => { if (document.visibilityState === 'visible') sendReading(); }, 120000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendReading(); });
+    addEventListener('pagehide', sendReading);
 
     // Only the Download button counts as an engagement here; zooming and the back link don't.
     document.getElementById('download-link').addEventListener('click', () => {
-      if (location.protocol === 'file:' || !downloadPath) return;
-      try {
-        if (trackingOff()) return;
-        const target = isFormulaSheet ? 'download:formula-sheet' : `download-pdf:${lessonId}:${format}`;
-        postEvent('', { clickId: crypto.randomUUID(), target }, true).catch(() => {});
-        postEvent('download', { downloadId: crypto.randomUUID(), filePath: downloadPath }, true).catch(() => {});
-      } catch { /* The download still works if tracking is blocked. */ }
+      if (!downloadPath) return;
+      counter?.click(isFormulaSheet ? 'download:formula-sheet' : `download-pdf:${lessonId}:${format}`);
+      counter?.download(downloadPath);
     });
   </script>
 

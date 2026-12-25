@@ -971,7 +971,7 @@
     <div class="header-inner">
       <p class="handwritten-notice"><strong>New · Unit 4: Fields added / Answer keys are being worked on and posted</strong></p>
       <p class="site-name"><img class="site-logo" src="favicon.svg" alt="" width="64" height="64"><span>karolsolveskassil<span class="dot">.</span>ca</span></p>
-      <p class="update-note"><strong>Last updated · Dec 23, 2026 at 9:40 AM EST</strong></p>
+      <p class="update-note"><strong>Last updated · Dec 25, 2026 at 11:11 AM EST</strong></p>
     </div>
   </header>
 
@@ -1200,6 +1200,7 @@
   </footer>
 
   <script src="lessons.js"></script>
+  <script src="shared.js"></script>
   <script>
     const lessons = window.SITE_LESSONS;
     const unitNames = window.SITE_UNITS;
@@ -1375,107 +1376,8 @@
       }
     }
 
-    const engagementApi = 'https://events.karolsolveskassil.ca/';
-    const optOutKey = 'siteEngagementOptOut';
-    // The opt-out is a cookie for the whole domain, so the main domain, www,
-    // and the stats page all see the same setting.
-    const optOutCookieDomain = /(^|\.)karolsolveskassil\.ca$/.test(location.hostname)
-      ? '; domain=karolsolveskassil.ca' : '';
-    function setOptOutCookie(on) {
-      document.cookie = `${optOutKey}=${on ? '1' : ''}; path=/${optOutCookieDomain}; max-age=${on ? 34560000 : 0}; secure; samesite=lax`;
-    }
-    function trackingOff() {
-      try { return document.cookie.split('; ').includes(`${optOutKey}=1`); }
-      catch { return false; }
-    }
-    const pageUrl = new URL(location.href);
-    const optOutSetting = pageUrl.searchParams.get('engagement');
-    // ?from=name tags a shared link so its visits show under that name.
-    const fromTag = (pageUrl.searchParams.get('from') || '').toLowerCase();
-    const sourceTag = /^[a-z0-9-]{1,30}$/.test(fromTag) ? fromTag : '';
-    try {
-      // Move an older per-domain opt-out into the shared cookie once.
-      if (localStorage.getItem(optOutKey) === '1') {
-        setOptOutCookie(true);
-        localStorage.removeItem(optOutKey);
-      }
-    } catch { /* Storage may be blocked; navigation still works. */ }
-    try {
-      if (optOutSetting === 'off') setOptOutCookie(true);
-      else if (optOutSetting === 'on') setOptOutCookie(false);
-      else if (trackingOff()) setOptOutCookie(true); // Renew so the opt-out does not expire.
-    } catch { /* Cookies may be blocked; navigation still works. */ }
-    if (optOutSetting === 'off' || optOutSetting === 'on' || pageUrl.searchParams.has('from')) {
-      try {
-        const cleanUrl = new URL(location.href);
-        cleanUrl.searchParams.delete('engagement');
-        cleanUrl.searchParams.delete('from');
-        history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
-      } catch { /* Navigation still works if the URL cannot be cleaned. */ }
-    }
-    function visitSource() {
-      try {
-        const saved = sessionStorage.getItem('siteEngagementSource');
-        if (saved) return saved;
-      } catch { /* Fall through and work it out again. */ }
-      let source = 'direct';
-      if (sourceTag) source = `link:${sourceTag}`;
-      else if (document.referrer) {
-        try {
-          const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
-          if (host && host !== 'karolsolveskassil.ca' && !host.endsWith('.karolsolveskassil.ca')) source = host;
-        } catch { /* Keep "direct" for an unreadable referrer. */ }
-      }
-      try { sessionStorage.setItem('siteEngagementSource', source); }
-      catch { /* The source is resent next time instead. */ }
-      return source;
-    }
-    function visitIdForTab() {
-      let id = sessionStorage.getItem('siteEngagementVisitId');
-      if (!id) {
-        id = crypto.randomUUID();
-        sessionStorage.setItem('siteEngagementVisitId', id);
-      }
-      return id;
-    }
-    function browserIdForVisits() {
-      let id = localStorage.getItem('siteEngagementBrowserId');
-      if (!id) {
-        id = crypto.randomUUID();
-        localStorage.setItem('siteEngagementBrowserId', id);
-      }
-      return id;
-    }
-    // "phone", "tablet" or "computer" for the stats page's device split. Worked out
-    // from the screen size and whether the main pointer is touch, not the user agent.
-    function deviceType() {
-      try {
-        if (!matchMedia('(pointer: coarse)').matches) return 'computer';
-        return Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet';
-      } catch { return ''; }
-    }
-    async function sendPresence(visible) {
-      if (location.protocol === 'file:') return;
-      try {
-        if (trackingOff()) return;
-        await fetch(new URL('presence', engagementApi), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            visitId: visitIdForTab(), browserId: browserIdForVisits(), visible,
-            ...(visible ? { source: visitSource(), device: deviceType() } : {})
-          }),
-          keepalive: !visible,
-          cache: 'no-store'
-        });
-      } catch { /* Site navigation remains available if analytics fails. */ }
-    }
-    if (document.visibilityState === 'visible') sendPresence(true);
-    setInterval(() => {
-      if (document.visibilityState === 'visible') sendPresence(true);
-    }, 30000);
-    document.addEventListener('visibilitychange', () => sendPresence(document.visibilityState === 'visible'));
-    window.addEventListener('pagehide', () => sendPresence(false));
+    // ----- Counting for the private stats page (see shared.js) -----
+    const counter = window.siteCounter; // Missing if shared.js couldn't load; the site still works.
 
     // A short label for what was clicked, such as "tab:1-0" or
     // "download-pdf:1-0:digital". Labels never include page text or user data.
@@ -1502,69 +1404,33 @@
       }
       return 'other';
     }
-    function recordEngagement(control) {
-      if (location.protocol === 'file:') return;
-      try {
-        if (trackingOff()) return;
-        fetch(engagementApi, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ clickId: crypto.randomUUID(), target: engagementTarget(control) }),
-          keepalive: true
-        }).catch(() => {});
-      } catch { /* The site still works if browser storage or tracking is blocked. */ }
-    }
-    function recordDownload(link) {
-      if (location.protocol === 'file:') return;
-      try {
-        if (trackingOff()) return;
-        const fileUrl = new URL(link.href, location.href);
-        if (fileUrl.origin !== location.origin) return;
-        fetch(new URL('download', engagementApi), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            downloadId: crypto.randomUUID(), filePath: fileUrl.pathname
-          }),
-          keepalive: true
-        }).catch(() => {});
-      } catch { /* The download still works if tracking is blocked. */ }
-    }
     document.addEventListener('click', event => {
-      if (!(event.target instanceof Element)) return;
+      if (!counter || !(event.target instanceof Element)) return;
       const control = event.target.closest('button, a[href], .unit-summary');
       if (!control) return;
-      recordEngagement(control);
-      if (control.matches('a[download]')) recordDownload(control);
+      counter.click(engagementTarget(control));
+      if (control.matches('a[download]')) counter.download(new URL(control.href, location.href).pathname);
     }, true);
 
     // Counts each time a lesson or page panel is opened (not repeats of the same one).
     let lastViewedPanel = '';
     function recordView(panel) {
-      if (location.protocol === 'file:' || panel === lastViewedPanel) return;
+      if (panel === lastViewedPanel) return;
       lastViewedPanel = panel;
-      try {
-        if (trackingOff()) return;
-        fetch(new URL('view', engagementApi), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ viewId: crypto.randomUUID(), visitId: visitIdForTab(), panel }),
-          keepalive: true
-        }).catch(() => {});
-      } catch { /* Navigation still works if tracking is blocked. */ }
+      counter?.view(panel);
     }
+    // Coming back to this tab later starts a new visit, which already has this panel open.
+    counter?.onNewVisit(() => counter.view(lastViewedPanel));
 
     // Pass this tab's visit to the PDF viewer, so reading there continues the same
     // visit instead of counting a new one. Covers normal, middle and right clicks.
     function linkViewerToVisit(event) {
-      if (!(event.target instanceof Element)) return;
+      if (!counter?.visit() || !(event.target instanceof Element)) return;
       const link = event.target.closest('a.view-link');
       if (!link) return;
-      try {
-        const url = new URL(link.href);
-        url.searchParams.set('v', visitIdForTab());
-        link.href = url.href;
-      } catch { /* The viewer still opens; it just starts its own visit. */ }
+      const url = new URL(link.href);
+      url.searchParams.set('v', counter.visit());
+      link.href = url.href;
     }
     for (const type of ['click', 'auxclick', 'contextmenu']) {
       document.addEventListener(type, linkViewerToVisit, true);
