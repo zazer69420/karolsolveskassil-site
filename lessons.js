@@ -5,8 +5,7 @@ window.SITE_UNITS = {
   1: 'Kinematics',
   2: 'Dynamics',
   3: 'Energy & Momentum',
-  4: 'Fields',
-  5: 'Waves & Light'
+  4: 'Fields'
 };
 
 window.SITE_LESSONS = [
