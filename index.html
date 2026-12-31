@@ -564,7 +564,7 @@
       padding-top: 28px;
       border-top: 1px solid rgba(255, 255, 255, .14);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
     }
     .unit {
@@ -675,13 +675,8 @@
       html { scroll-behavior: auto; }
       .lesson-tab, .tab-arrow, .resource-card, .pdf-link { transition: none; }
     }
-    @media (max-width: 1100px) {
-      .hero-units { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
     @media (max-width: 650px) {
       .hero-units { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .unit:last-child { grid-column: 1 / -1; }
-      .unit:last-child svg { max-width: 50%; margin: 0 auto; }
       .site-name { font-size: clamp(1.4rem, 7.4vw, 2.6rem); }
     }
 
@@ -785,7 +780,6 @@
     [data-unit="2"] { --unit: #5b3fd6; --unit-soft: #ece7ff; --unit-bright: #a48bff; }
     [data-unit="3"] { --unit: #12704c; --unit-soft: #dcf3ea; --unit-bright: #3ccf91; }
     [data-unit="4"] { --unit: #b54a0c; --unit-soft: #ffe9d9; --unit-bright: #ff8a3d; }
-    [data-unit="5"] { --unit: #0b7891; --unit-soft: #d9f3f8; --unit-bright: #18b7d6; }
     .unit-group[data-unit] .unit-summary { background: var(--unit-soft); box-shadow: inset 4px 0 0 var(--unit); }
     .unit-group[data-unit] .unit-summary:hover { filter: brightness(.97); }
     .unit-group[data-unit] .unit-summary > span:first-child { color: var(--unit); white-space: nowrap; }
@@ -926,7 +920,6 @@
       [data-unit="2"] { --unit: #b3a1ff; --unit-soft: #262150; }
       [data-unit="3"] { --unit: #6fd8a7; --unit-soft: #123628; }
       [data-unit="4"] { --unit: #ffad73; --unit-soft: #3a2412; }
-      [data-unit="5"] { --unit: #5fd3ea; --unit-soft: #0f3340; }
       .lesson-tab[data-unit][aria-selected="true"] .tab-code { color: #0b1625; }
       .club-banner { box-shadow: none; }
       .classroom-code code { border-color: #24573f; background: #123426; color: #7fe0b0; }
@@ -971,7 +964,7 @@
     <div class="header-inner">
       <p class="handwritten-notice"><strong>New · Unit 4: Fields added / Answer keys are being worked on and posted</strong></p>
       <p class="site-name"><img class="site-logo" src="favicon.svg" alt="" width="64" height="64"><span>karolsolveskassil<span class="dot">.</span>ca</span></p>
-      <p class="update-note"><strong>Last updated · Dec 29, 2026 at 9:33 PM EST</strong></p>
+      <p class="update-note"><strong>Last updated · Dec 31, 2026 at 11:08 AM EST</strong></p>
     </div>
   </header>
 
@@ -1133,21 +1126,6 @@
                   <circle r="4.5" fill="#ffd166"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#u3-orbit" xlink:href="#u3-orbit"/></animateMotion></circle>
                 </svg>
                 <span class="unit-label">Fields</span>
-                <span class="unit-meta"></span>
-                <span class="unit-progress" aria-hidden="true"><span></span></span>
-                <span class="unit-keys"></span>
-              </button>
-              <button class="unit" type="button" data-unit="5">
-                <svg viewBox="0 0 120 80" focusable="false" aria-hidden="true">
-                  <defs><clipPath id="u4-clip"><rect x="6" y="6" width="108" height="68"/></clipPath></defs>
-                  <line x1="6" y1="40" x2="114" y2="40" stroke="#8fa6b8" stroke-opacity=".55" stroke-width="1.5"/>
-                  <g clip-path="url(#u4-clip)">
-                    <path d="M-54 40q10 -36 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#18b7d6" stroke-width="3" stroke-linecap="round">
-                      <animateTransform attributeName="transform" type="translate" from="0 0" to="40 0" dur="1.6s" repeatCount="indefinite"/>
-                    </path>
-                  </g>
-                </svg>
-                <span class="unit-label">Waves &amp; Light</span>
                 <span class="unit-meta"></span>
                 <span class="unit-progress" aria-hidden="true"><span></span></span>
                 <span class="unit-keys"></span>

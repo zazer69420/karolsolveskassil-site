@@ -66,7 +66,9 @@ Static site with handwritten and digital solutions for Mr. Kassil's SPH4U
   of the list is the Previous/Next order on the site and in the viewer.
 - Unit names (for the home-page unit cards and search) are `window.SITE_UNITS`
   in `lessons.js`. Unit colours are the `[data-unit="N"]` rules in `index.html`
-  (units 1–5 are defined). A unit card with no lessons shows "Coming later".
+  (units 1–4 are defined). A unit card with no lessons shows "Coming later".
+  The home-page unit cards are written out in `index.html`. The owner isn't
+  adding Unit 5 (Waves & Light), so the site has four units.
 - The practice-problems notice on every handwritten card is hard-coded in
   `resourceCard()`.
 - The banner text under the header is `<p class="handwritten-notice">`.
